@@ -15,7 +15,7 @@ enum class PaddingType(val value: String, val paddingDp: Int, @StringRes val lab
         value
 
     companion object {
-        val DEFAULT = COMPACT
+        val DEFAULT = STANDARD
 
         fun parse(value: String): PaddingType? =
             entries.find { it.value == value }
