@@ -1270,6 +1270,12 @@
     <string name="label_widget_section_title">Title</string>
     <!-- Label: Section title for widget subtitle settings -->
     <string name="label_widget_section_subtitle">Subtitle</string>
+    <!-- Label: Section title grouping the title and value settings for the Variable Widget -->
+    <string name="label_widget_section_main_content">Main Content</string>
+    <!-- Label: Section title for the subtitle / additional text settings of the Variable Widget -->
+    <string name="label_widget_section_secondary_content">Secondary Content</string>
+    <!-- Label: Section title for the action (click shortcut) settings of the Variable Widget -->
+    <string name="label_widget_section_action">Action</string>
     <!-- Label: Section title for legacy widget settings (label visibility) -->
     <string name="label_widget_section_legacy">Legacy</string>
     <!-- Label: Option to have no widget background -->

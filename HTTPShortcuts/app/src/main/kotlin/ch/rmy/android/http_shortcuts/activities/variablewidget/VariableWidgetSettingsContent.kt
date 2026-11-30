@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -41,6 +42,7 @@ import ch.rmy.android.http_shortcuts.components.SelectionField
 import ch.rmy.android.http_shortcuts.components.SettingsButton
 import ch.rmy.android.http_shortcuts.components.SettingsGroup
 import ch.rmy.android.http_shortcuts.components.Spacing
+import ch.rmy.android.http_shortcuts.components.TopSelectionField
 import ch.rmy.android.http_shortcuts.components.VerticalSpacer
 import ch.rmy.android.http_shortcuts.components.formatFontStyleSummary
 import ch.rmy.android.http_shortcuts.data.domains.shortcuts.ShortcutId
@@ -115,28 +117,7 @@ fun VariableWidgetSettingsContent(
             .fillMaxWidth()
             .verticalScroll(rememberScrollState()),
     ) {
-        SettingsGroup(title = stringResource(R.string.label_widget_section_appearance)) {
-            BackgroundSelector(
-                background = viewState.background,
-                onNoneSelected = { onBackgroundChanged(null) },
-                onColorSelected = { colorInt -> onBackgroundChanged(WidgetBackgroundType.Color(colorInt)) },
-                onPickImage = { pickImage.launch("image/*") },
-            )
-
-            HorizontalDivider()
-
-            PaddingSelector(
-                padding = viewState.padding,
-                onPaddingChanged = onPaddingChanged,
-            )
-        }
-
-        HorizontalDivider()
-
-        SelectionField(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.MEDIUM),
+        TopSelectionField(
             title = stringResource(R.string.label_variable_widget_select_variable),
             selectedKey = viewState.selectedVariable?.variableId,
             items = buildList {
@@ -150,9 +131,28 @@ fun VariableWidgetSettingsContent(
             onItemSelected = onVariableSelected,
         )
 
+        VerticalSpacer(16.dp)
+
+        SettingsGroup(title = stringResource(R.string.label_widget_section_appearance)) {
+            BackgroundSelector(
+                background = viewState.background,
+                onNoneSelected = { onBackgroundChanged(null) },
+                onColorSelected = { colorInt -> onBackgroundChanged(WidgetBackgroundType.Color(colorInt)) },
+                onPickImage = { pickImage.launch("image/*") },
+            )
+
+            VerticalSpacer(Spacing.MEDIUM)
+
+            PaddingSelector(
+                padding = viewState.padding,
+                onPaddingChanged = onPaddingChanged,
+            )
+        }
+
+        VerticalSpacer(24.dp)
         HorizontalDivider()
 
-        SettingsGroup(title = stringResource(R.string.label_widget_section_title)) {
+        SettingsGroup(title = stringResource(R.string.label_widget_section_main_content)) {
             TextField(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -166,18 +166,24 @@ fun VariableWidgetSettingsContent(
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
                 subtitle = formatFontStyleSummary(viewState.titleColor, viewState.titleSize, viewState.titleFontWeight),
+                icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.TITLE },
             )
-        }
 
-        HorizontalDivider()
+            VerticalSpacer(Spacing.MEDIUM)
+            HorizontalDivider(modifier = Modifier.padding(horizontal = Spacing.MEDIUM))
+            VerticalSpacer(Spacing.MEDIUM)
 
-        SettingsGroup(title = stringResource(R.string.label_widget_section_value)) {
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
                 subtitle = formatFontStyleSummary(viewState.valueColor, viewState.valueSize, viewState.valueFontWeight),
+                icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.VALUE },
             )
+
+            VerticalSpacer(Spacing.MEDIUM)
+            HorizontalDivider(modifier = Modifier.padding(horizontal = Spacing.MEDIUM))
+            VerticalSpacer(Spacing.MEDIUM)
 
             TextField(
                 modifier = Modifier
@@ -192,13 +198,15 @@ fun VariableWidgetSettingsContent(
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
                 subtitle = formatFontStyleSummary(viewState.unitColor, viewState.unitSize, viewState.unitFontWeight),
+                icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.UNIT },
             )
         }
 
+        VerticalSpacer(24.dp)
         HorizontalDivider()
 
-        SettingsGroup(title = stringResource(R.string.label_widget_section_subtitle)) {
+        SettingsGroup(title = stringResource(R.string.label_widget_section_secondary_content)) {
             TextField(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -209,55 +217,51 @@ fun VariableWidgetSettingsContent(
                 singleLine = true,
             )
 
-            Text(
-                text = stringResource(R.string.label_widget_subtitle_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = Spacing.MEDIUM, vertical = Spacing.SMALL),
-            )
-
-            if (viewState.subtitleText.isNotEmpty()) {
-                SelectionField(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = Spacing.MEDIUM),
-                    title = stringResource(R.string.label_widget_subtitle_position),
-                    selectedKey = viewState.subtitlePosition,
-                    items = SubtitlePosition.entries.map { position ->
-                        position to stringResource(
-                            when (position) {
-                                SubtitlePosition.TOP_END -> R.string.label_widget_subtitle_position_top_end
-                                SubtitlePosition.BOTTOM_END -> R.string.label_widget_subtitle_position_bottom_end
-                            }
-                        )
-                    },
-                    onItemSelected = onSubtitlePositionChanged,
-                )
-            }
-
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
                 subtitle = formatFontStyleSummary(viewState.subtitleColor, viewState.subtitleSize, viewState.subtitleFontWeight),
+                icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.SUBTITLE },
+            )
+
+            SelectionField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.MEDIUM),
+                title = stringResource(R.string.label_widget_subtitle_position),
+                selectedKey = viewState.subtitlePosition,
+                items = SubtitlePosition.entries.map { position ->
+                    position to stringResource(
+                        when (position) {
+                            SubtitlePosition.TOP_END -> R.string.label_widget_subtitle_position_top_end
+                            SubtitlePosition.BOTTOM_END -> R.string.label_widget_subtitle_position_bottom_end
+                        }
+                    )
+                },
+                onItemSelected = onSubtitlePositionChanged,
+                enabled = viewState.subtitleText.isNotEmpty(),
             )
         }
 
+        VerticalSpacer(24.dp)
         HorizontalDivider()
 
-        SelectionField(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.MEDIUM),
-            title = stringResource(R.string.label_variable_widget_select_shortcut),
-            selectedKey = viewState.shortcutId,
-            items = buildList {
-                add(null to "---")
-                viewState.selectableShortcuts.forEach { shortcut ->
-                    add(shortcut.shortcutId to shortcut.name)
-                }
-            },
-            onItemSelected = onShortcutSelected,
-        )
+        SettingsGroup(title = stringResource(R.string.label_widget_section_action)) {
+            SelectionField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.MEDIUM),
+                title = stringResource(R.string.label_variable_widget_select_shortcut),
+                selectedKey = viewState.shortcutId,
+                items = buildList {
+                    add(null to "---")
+                    viewState.selectableShortcuts.forEach { shortcut ->
+                        add(shortcut.shortcutId to shortcut.name)
+                    }
+                },
+                onItemSelected = onShortcutSelected,
+            )
+        }
 
         styleDialogTarget?.let { target ->
             when (target) {

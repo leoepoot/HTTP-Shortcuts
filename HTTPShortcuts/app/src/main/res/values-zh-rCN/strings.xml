@@ -1973,6 +1973,12 @@
     <string name="label_variable_widget_select_variable">全局变量</string>
     <!-- Label: shown above dropdown menu to select a shortcut that should be run when a specific Variable Widget is clicked -->
     <string name="label_variable_widget_select_shortcut">单击时运行快捷方式</string>
+    <!-- Label: Section title grouping the title and value settings for the Variable Widget -->
+    <string name="label_widget_section_main_content">主要内容</string>
+    <!-- Label: Section title for the subtitle / additional text settings of the Variable Widget -->
+    <string name="label_widget_section_secondary_content">次要内容</string>
+    <!-- Label: Section title for the action (click shortcut) settings of the Variable Widget -->
+    <string name="label_widget_section_action">动作</string>
     <!-- Empty state instructions, shown in the editor for variable widgets when the user hasn't created any global variables of type "Static Variable" yet. -->
     <string name="empty_state_variable_widget">这个小部件可以在主屏幕上展示 \“%s\” 类型的全局变量的值。\n\n你还没有任何这样的变量。你可以从应用的主菜单创建它们。</string>
     <!-- Error message, shown when app is updated after a long time and data can not be restored, instructs the user how to recover the app data -->
