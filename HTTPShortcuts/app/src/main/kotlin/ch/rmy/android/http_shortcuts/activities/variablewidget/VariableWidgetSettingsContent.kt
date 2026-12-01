@@ -32,11 +32,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import ch.rmy.android.framework.utils.FilePickerUtil
 import ch.rmy.android.http_shortcuts.R
 import ch.rmy.android.http_shortcuts.components.ColorPickerDialog
@@ -421,7 +424,10 @@ private fun BackgroundSelector(
                 )
                 Text(
                     text = valueLabel,
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 18.sp,
+                    ),
                 )
                 if (detail != null) {
                     Text(
@@ -503,18 +509,18 @@ private fun BackgroundEditFrame(
         modifier = Modifier
             .size(width = 60.dp, height = 79.dp)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), shape)
+            .background(Color(0xFF9CCBFA), shape)
             .clickableWithRipple(onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(3.dp))
         WidgetBackgroundPreview(background)
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(4.dp))
         Text(
             text = stringResource(R.string.label_widget_background_click_to_select),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(bottom = 6.dp),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+            color = Color(0xFF353439),
+            modifier = Modifier.padding(bottom = 5.dp),
         )
     }
 }
