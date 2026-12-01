@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -363,6 +363,7 @@ private fun BackgroundSelector(
         mutableStateOf(
             when (background) {
                 null -> BackgroundMode.NONE
+                WidgetBackgroundType.None -> BackgroundMode.NONE
                 is WidgetBackgroundType.Color -> BackgroundMode.COLOR
                 is WidgetBackgroundType.Image -> BackgroundMode.IMAGE
             }
@@ -379,6 +380,7 @@ private fun BackgroundSelector(
     val detail = when (val current = background) {
         is WidgetBackgroundType.Color -> "#${current.color.colorIntWithAlphaToHexString()}"
         is WidgetBackgroundType.Image -> current.fileName
+        WidgetBackgroundType.None -> null
         null -> null
     }
 
