@@ -1747,6 +1747,26 @@
     <string name="font_size_very_large">非常大</string>
     <!-- Option in font size drop down: Huge -->
     <string name="font_size_huge">巨大</string>
+    <!-- Font weight option: Thin (100) -->
+    <string name="label_font_weight_thin">纖體</string>
+    <!-- Font weight option: ExtraLight (200) -->
+    <string name="label_font_weight_extra_light">加細體</string>
+    <!-- Font weight option: Light (300) -->
+    <string name="label_font_weight_light">細體</string>
+    <!-- Font weight option: Normal (350) -->
+    <string name="label_font_weight_normal">正常</string>
+    <!-- Font weight option: Regular (400) -->
+    <string name="label_font_weight_regular">常規體</string>
+    <!-- Font weight option: Medium (500) -->
+    <string name="label_font_weight_medium">中黑體</string>
+    <!-- Font weight option: Semibold (600) -->
+    <string name="label_font_weight_semi_bold">中粗體</string>
+    <!-- Font weight option: Demibold (650) -->
+    <string name="label_font_weight_demi_bold">中粗體Bold</string>
+    <!-- Font weight option: Bold (700) -->
+    <string name="label_font_weight_bold">粗體</string>
+    <!-- Font weight option: Heavy (800) -->
+    <string name="label_font_weight_heavy">特黑體</string>
     <!-- Dialog message, shown the first time the user uses the Wireguard integration, to help them set it up correctly -->
     <string name="wireguard_setup_instructions">請確定亦一併於 Wireguard 應用程式中啟用「允許遠端控制應用程式」選項。</string>
     <!-- Dialog message, shown the first time the user uses the Termux integration, to help them set it up correctly -->
@@ -1936,6 +1956,74 @@
     <string name="label_widget_background_click_to_select">點擊選擇</string>
     <!-- Label: Title of the widget padding selector -->
     <string name="label_widget_padding">內邊距</string>
+    <!-- Label: Section title for the action (click shortcut) settings of the Variable Widget -->
+    <string name="label_widget_section_action">動作</string>
+    <!-- Label: Section title grouping the main-content (title/value/unit) settings of the Variable Widget -->
+    <string name="label_widget_section_main_content">主要內容</string>
+    <!-- Label: Section title grouping the secondary-content (subtitle) settings of the Variable Widget -->
+    <string name="label_widget_section_secondary_content">次要內容</string>
+    <!-- Label: Background mode used by the (legacy) shortcut widget - none/transparent -->
+    <string name="label_widget_background_none">無</string>
+    <!-- Label: Background mode used by the (legacy) shortcut widget - solid color -->
+    <string name="label_widget_background_color">色彩</string>
+    <!-- Label: Background mode used by the (legacy) shortcut widget - image -->
+    <string name="label_widget_background_image">圖片</string>
+    <!-- Label: Hint/placeholder for the custom subtitle input field -->
+    <string name="label_widget_custom_subtitle">自訂副標題</string>
+    <!-- Label: Hint/placeholder for the custom title input field -->
+    <string name="label_widget_custom_title">自訂標題</string>
+    <!-- Option in widget padding drop down: Compact -->
+    <string name="label_widget_padding_compact">緊湊</string>
+    <!-- Option in widget padding drop down: Standard -->
+    <string name="label_widget_padding_standard">標準</string>
+    <!-- Option in widget padding drop down: Loose -->
+    <string name="label_widget_padding_loose">寬鬆</string>
+    <!-- Label: Section title for the icon settings of the widget -->
+    <string name="label_widget_section_icon">圖示</string>
+    <!-- Label: Section title grouping legacy widget settings -->
+    <string name="label_widget_section_legacy">舊版</string>
+    <!-- Label: Section title for the subtitle settings of the widget -->
+    <string name="label_widget_section_subtitle">副標題</string>
+    <!-- Label: Section title for the title settings of the widget -->
+    <string name="label_widget_section_title">標題</string>
+    <!-- Label: Section title for the value settings of the widget -->
+    <string name="label_widget_section_value">數值</string>
+    <!-- Option in source drop down: custom value -->
+    <string name="label_widget_source_custom">自訂</string>
+    <!-- Option in source drop down: the description of a shortcut (%s) -->
+    <string name="label_widget_source_shortcut_description">捷徑描述（%s）</string>
+    <!-- Option in source drop down: the name of a shortcut (%s) -->
+    <string name="label_widget_source_shortcut_name">捷徑名稱（%s）</string>
+    <!-- Hint explaining that the subtitle is only shown on wider widgets and when not empty -->
+    <string name="label_widget_subtitle_hint">副標題僅在較寬的小工具上且不為空時顯示。</string>
+    <!-- Label: Title of the subtitle position selector -->
+    <string name="label_widget_subtitle_position">副標題位置</string>
+    <!-- Option in subtitle position drop down: top end (top right in LTR) -->
+    <string name="label_widget_subtitle_position_top_end">右上角</string>
+    <!-- Option in subtitle position drop down: bottom end (bottom right in LTR) -->
+    <string name="label_widget_subtitle_position_bottom_end">右下角</string>
+    <!-- Label: Title of the subtitle source selector -->
+    <string name="label_widget_subtitle_source">副標題來源</string>
+    <!-- Label: Color option in the text style dialog -->
+    <string name="label_widget_text_color">色彩</string>
+    <!-- Label: Size option in the text style dialog -->
+    <string name="label_widget_text_size">字級</string>
+    <!-- Label: Title of the text style selector row -->
+    <string name="label_widget_text_style">文字樣式</string>
+    <!-- Label: Weight option in the text style dialog -->
+    <string name="label_widget_text_weight">字重</string>
+    <!-- Label: Color option in the title style dialog -->
+    <string name="label_widget_title_color">標題色彩</string>
+    <!-- Label: Size option in the title style dialog -->
+    <string name="label_widget_title_size">標題字級</string>
+    <!-- Label: Title of the title source selector -->
+    <string name="label_widget_title_source">標題來源</string>
+    <!-- Label: Hint/placeholder for the unit input field -->
+    <string name="label_widget_unit">單位</string>
+    <!-- Label: Color option in the value style dialog -->
+    <string name="label_widget_value_color">數值色彩</string>
+    <!-- Label: Size option in the value style dialog -->
+    <string name="label_widget_value_size">數值字級</string>
     <!-- Label: shown above dropdown menu to select a shortcut that should be run when a specific Variable Widget is clicked -->
     <!-- Empty state instructions, shown in the editor for variable widgets when the user hasn't created any global variables of type "Static Variable" yet. -->
     <string name="empty_state_variable_widget">此小工具可讓您選定一個「%s」類型的全域變數，以便在您的主畫面顯示其數值。\n\n您尚未有任何此類變數。您可在應用程式的主功能表中建立。</string>

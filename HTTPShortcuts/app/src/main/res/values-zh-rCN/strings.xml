@@ -1795,6 +1795,26 @@
     <string name="font_size_very_large">非常大</string>
     <!-- Option in font size drop down: Huge -->
     <string name="font_size_huge">巨大</string>
+    <!-- Font weight option: Thin (100) -->
+    <string name="label_font_weight_thin">纤体</string>
+    <!-- Font weight option: ExtraLight (200) -->
+    <string name="label_font_weight_extra_light">加细体</string>
+    <!-- Font weight option: Light (300) -->
+    <string name="label_font_weight_light">细体</string>
+    <!-- Font weight option: Normal (350) -->
+    <string name="label_font_weight_normal">正常</string>
+    <!-- Font weight option: Regular (400) -->
+    <string name="label_font_weight_regular">常规体</string>
+    <!-- Font weight option: Medium (500) -->
+    <string name="label_font_weight_medium">中黑体</string>
+    <!-- Font weight option: Semibold (600) -->
+    <string name="label_font_weight_semi_bold">中粗体</string>
+    <!-- Font weight option: Demibold (650) -->
+    <string name="label_font_weight_demi_bold">中粗体Bold</string>
+    <!-- Font weight option: Bold (700) -->
+    <string name="label_font_weight_bold">粗体</string>
+    <!-- Font weight option: Heavy (800) -->
+    <string name="label_font_weight_heavy">特黑体</string>
     <!-- Dialog message, shown the first time the user uses the Wireguard integration, to help them set it up correctly -->
     <string name="wireguard_setup_instructions">请确保在Wireguard应用中启用“允许远程控制应用”设置。</string>
     <!-- Dialog message, shown the first time the user uses the Termux integration, to help them set it up correctly -->
@@ -1993,6 +2013,68 @@
     <string name="label_widget_background_click_to_select">点击选择</string>
     <!-- Label: Title of the widget padding selector -->
     <string name="label_widget_padding">内边距</string>
+    <!-- Label: Background mode used by the (legacy) shortcut widget - none/transparent -->
+    <string name="label_widget_background_none">无</string>
+    <!-- Label: Background mode used by the (legacy) shortcut widget - solid color -->
+    <string name="label_widget_background_color">颜色</string>
+    <!-- Label: Background mode used by the (legacy) shortcut widget - image -->
+    <string name="label_widget_background_image">图片</string>
+    <!-- Label: Hint/placeholder for the custom subtitle input field -->
+    <string name="label_widget_custom_subtitle">自定义副标题</string>
+    <!-- Label: Hint/placeholder for the custom title input field -->
+    <string name="label_widget_custom_title">自定义标题</string>
+    <!-- Option in widget padding drop down: Compact -->
+    <string name="label_widget_padding_compact">紧凑</string>
+    <!-- Option in widget padding drop down: Standard -->
+    <string name="label_widget_padding_standard">标准</string>
+    <!-- Option in widget padding drop down: Loose -->
+    <string name="label_widget_padding_loose">宽松</string>
+    <!-- Label: Section title for the icon settings of the widget -->
+    <string name="label_widget_section_icon">图标</string>
+    <!-- Label: Section title grouping legacy widget settings -->
+    <string name="label_widget_section_legacy">旧版</string>
+    <!-- Label: Section title for the subtitle settings of the widget -->
+    <string name="label_widget_section_subtitle">副标题</string>
+    <!-- Label: Section title for the title settings of the widget -->
+    <string name="label_widget_section_title">标题</string>
+    <!-- Label: Section title for the value settings of the widget -->
+    <string name="label_widget_section_value">数值</string>
+    <!-- Option in source drop down: custom value -->
+    <string name="label_widget_source_custom">自定义</string>
+    <!-- Option in source drop down: the description of a shortcut (%s) -->
+    <string name="label_widget_source_shortcut_description">快捷方式描述（%s）</string>
+    <!-- Option in source drop down: the name of a shortcut (%s) -->
+    <string name="label_widget_source_shortcut_name">快捷方式名称（%s）</string>
+    <!-- Hint explaining that the subtitle is only shown on wider widgets and when not empty -->
+    <string name="label_widget_subtitle_hint">副标题仅在较宽的小部件上且不为空时显示。</string>
+    <!-- Label: Title of the subtitle position selector -->
+    <string name="label_widget_subtitle_position">副标题位置</string>
+    <!-- Option in subtitle position drop down: top end (top right in LTR) -->
+    <string name="label_widget_subtitle_position_top_end">右上角</string>
+    <!-- Option in subtitle position drop down: bottom end (bottom right in LTR) -->
+    <string name="label_widget_subtitle_position_bottom_end">右下角</string>
+    <!-- Label: Title of the subtitle source selector -->
+    <string name="label_widget_subtitle_source">副标题来源</string>
+    <!-- Label: Color option in the text style dialog -->
+    <string name="label_widget_text_color">颜色</string>
+    <!-- Label: Size option in the text style dialog -->
+    <string name="label_widget_text_size">字号</string>
+    <!-- Label: Title of the text style selector row -->
+    <string name="label_widget_text_style">文字样式</string>
+    <!-- Label: Weight option in the text style dialog -->
+    <string name="label_widget_text_weight">字重</string>
+    <!-- Label: Color option in the title style dialog -->
+    <string name="label_widget_title_color">标题颜色</string>
+    <!-- Label: Size option in the title style dialog -->
+    <string name="label_widget_title_size">标题字号</string>
+    <!-- Label: Title of the title source selector -->
+    <string name="label_widget_title_source">标题来源</string>
+    <!-- Label: Hint/placeholder for the unit input field -->
+    <string name="label_widget_unit">单位</string>
+    <!-- Label: Color option in the value style dialog -->
+    <string name="label_widget_value_color">数值颜色</string>
+    <!-- Label: Size option in the value style dialog -->
+    <string name="label_widget_value_size">数值字号</string>
     <!-- Empty state instructions, shown in the editor for variable widgets when the user hasn't created any global variables of type "Static Variable" yet. -->
     <string name="empty_state_variable_widget">这个小部件可以在主屏幕上展示 \“%s\” 类型的全局变量的值。\n\n你还没有任何这样的变量。你可以从应用的主菜单创建它们。</string>
     <!-- Error message, shown when app is updated after a long time and data can not be restored, instructs the user how to recover the app data -->
