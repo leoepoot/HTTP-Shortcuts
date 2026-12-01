@@ -131,9 +131,12 @@ fun VariableWidgetSettingsContent(
             onItemSelected = onVariableSelected,
         )
 
-        VerticalSpacer(16.dp)
+        VerticalSpacer(18.dp)
 
-        SettingsGroup(title = stringResource(R.string.label_widget_section_appearance)) {
+        SettingsGroup(
+            title = stringResource(R.string.label_widget_section_appearance),
+            titleBottomPadding = 18.dp,
+        ) {
             BackgroundSelector(
                 background = viewState.background,
                 onNoneSelected = { onBackgroundChanged(null) },
@@ -141,7 +144,7 @@ fun VariableWidgetSettingsContent(
                 onPickImage = { pickImage.launch("image/*") },
             )
 
-            VerticalSpacer(Spacing.MEDIUM)
+            VerticalSpacer(18.dp)
 
             PaddingSelector(
                 padding = viewState.padding,
@@ -152,11 +155,14 @@ fun VariableWidgetSettingsContent(
         VerticalSpacer(24.dp)
         HorizontalDivider()
 
-        SettingsGroup(title = stringResource(R.string.label_widget_section_main_content)) {
+        SettingsGroup(
+            title = stringResource(R.string.label_widget_section_main_content),
+            titleBottomPadding = 18.dp,
+        ) {
             TextField(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = Spacing.MEDIUM, vertical = Spacing.SMALL),
+                    .padding(horizontal = Spacing.MEDIUM),
                 label = { Text(stringResource(R.string.label_variable_widget_title)) },
                 value = viewState.title,
                 onValueChange = onTitleChanged,
@@ -170,9 +176,9 @@ fun VariableWidgetSettingsContent(
                 onClick = { styleDialogTarget = VariableFontStyleTarget.TITLE },
             )
 
-            VerticalSpacer(Spacing.MEDIUM)
+            VerticalSpacer(18.dp)
             HorizontalDivider(modifier = Modifier.padding(horizontal = Spacing.MEDIUM))
-            VerticalSpacer(Spacing.MEDIUM)
+            VerticalSpacer(18.dp)
 
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
@@ -181,14 +187,14 @@ fun VariableWidgetSettingsContent(
                 onClick = { styleDialogTarget = VariableFontStyleTarget.VALUE },
             )
 
-            VerticalSpacer(Spacing.MEDIUM)
+            VerticalSpacer(18.dp)
             HorizontalDivider(modifier = Modifier.padding(horizontal = Spacing.MEDIUM))
-            VerticalSpacer(Spacing.MEDIUM)
+            VerticalSpacer(18.dp)
 
             TextField(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = Spacing.MEDIUM, vertical = Spacing.SMALL),
+                    .padding(horizontal = Spacing.MEDIUM),
                 label = { Text(stringResource(R.string.label_widget_unit)) },
                 value = viewState.unit,
                 onValueChange = onUnitChanged,
@@ -206,11 +212,14 @@ fun VariableWidgetSettingsContent(
         VerticalSpacer(24.dp)
         HorizontalDivider()
 
-        SettingsGroup(title = stringResource(R.string.label_widget_section_secondary_content)) {
+        SettingsGroup(
+            title = stringResource(R.string.label_widget_section_secondary_content),
+            titleBottomPadding = 18.dp,
+        ) {
             TextField(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = Spacing.MEDIUM, vertical = Spacing.SMALL),
+                    .padding(horizontal = Spacing.MEDIUM),
                 label = { Text(stringResource(R.string.label_widget_custom_subtitle)) },
                 value = viewState.subtitleText,
                 onValueChange = onSubtitleTextChanged,
@@ -246,7 +255,10 @@ fun VariableWidgetSettingsContent(
         VerticalSpacer(24.dp)
         HorizontalDivider()
 
-        SettingsGroup(title = stringResource(R.string.label_widget_section_action)) {
+        SettingsGroup(
+            title = stringResource(R.string.label_widget_section_action),
+            titleBottomPadding = 18.dp,
+        ) {
             SelectionField(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -405,7 +417,7 @@ private fun PaddingSelector(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.MEDIUM, vertical = Spacing.SMALL),
+            .padding(horizontal = Spacing.MEDIUM),
         horizontalArrangement = Arrangement.spacedBy(Spacing.SMALL),
     ) {
         PaddingType.entries.forEach { type ->

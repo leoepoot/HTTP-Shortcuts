@@ -14,30 +14,32 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 
 @Composable
 fun SettingsGroup(
     modifier: Modifier = Modifier,
     title: String,
+    titleBottomPadding: Dp = Spacing.TINY,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface {
         Column(
             modifier = modifier.fillMaxWidth(),
         ) {
-            SettingsGroupTitle(title)
+            SettingsGroupTitle(title, titleBottomPadding)
             content()
         }
     }
 }
 
 @Composable
-internal fun SettingsGroupTitle(title: String) {
+internal fun SettingsGroupTitle(title: String, bottomPadding: Dp = Spacing.TINY) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = Spacing.MEDIUM)
-            .padding(top = Spacing.MEDIUM, bottom = Spacing.TINY)
+            .padding(top = Spacing.MEDIUM, bottom = bottomPadding)
             .semantics(mergeDescendants = true) {
                 heading()
             },
