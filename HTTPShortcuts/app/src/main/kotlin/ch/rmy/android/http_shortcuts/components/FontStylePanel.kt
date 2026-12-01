@@ -1,20 +1,18 @@
 package ch.rmy.android.http_shortcuts.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,12 +21,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight as ComposeFontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import ch.rmy.android.http_shortcuts.R
 import ch.rmy.android.http_shortcuts.data.enums.FontWeight
 import ch.rmy.android.http_shortcuts.utils.ColorUtil.colorIntWithAlphaToHexString
 import ch.rmy.android.http_shortcuts.widget.WidgetConstants
+
+private val PanelHorizontalPadding = 24.dp
+private val AccentColor = Color(0xFF9CCBFA)
+private val TextPrimaryColor = Color(0xFFE2E2E4)
+private val TextSecondaryColor = Color(0xFFE1E2E4)
+private val TextLabelColor = Color(0xFFC3C6CC)
+private val DividerColor = Color(0xFF43474C)
 
 @Composable
 fun FontStylePanel(
@@ -43,58 +50,77 @@ fun FontStylePanel(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.MEDIUM),
-        verticalArrangement = Arrangement.spacedBy(Spacing.SMALL),
+            .padding(horizontal = PanelHorizontalPadding),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onColorButtonClicked)
-                .padding(vertical = Spacing.SMALL),
+                .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(Color(color))
-                    .border(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.outline,
-                        shape = RoundedCornerShape(6.dp),
-                    ),
-            )
-            Column(
-                modifier = Modifier.padding(start = Spacing.MEDIUM),
+                    .size(54.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(Color.White),
             ) {
+                TransparencyCheckerboard(Modifier.fillMaxSize())
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color(color)),
+                )
+            }
+            Spacer(Modifier.width(24.dp))
+            Column {
                 Text(
                     text = stringResource(R.string.label_widget_text_color),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 12.sp,
+                    color = TextLabelColor,
                 )
                 Text(
-                    text = String.format("#%08x", color),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = String.format("#%08X", color),
+                    fontSize = 16.sp,
+                    fontWeight = ComposeFontWeight.Medium,
+                    color = TextPrimaryColor,
                 )
             }
         }
 
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(DividerColor),
+        )
+        Spacer(Modifier.height(18.dp))
+
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = stringResource(R.string.label_widget_text_size),
-                style = MaterialTheme.typography.bodyMedium,
+                fontSize = 16.sp,
+                color = TextSecondaryColor,
             )
+            Spacer(Modifier.width(4.dp))
+            Text(
+                text = "·",
+                fontSize = 16.sp,
+                color = TextSecondaryColor,
+            )
+            Spacer(Modifier.width(4.dp))
             Text(
                 text = formatSize(size),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
+                fontSize = 16.sp,
+                fontWeight = ComposeFontWeight.SemiBold,
+                color = AccentColor,
             )
         }
+        Spacer(Modifier.height(11.dp))
+
         Slider(
             modifier = Modifier.fillMaxWidth(),
             value = size,
@@ -102,6 +128,7 @@ fun FontStylePanel(
             valueRange = WidgetConstants.FONT_SIZE_MIN..WidgetConstants.FONT_SIZE_MAX,
             steps = ((WidgetConstants.FONT_SIZE_MAX - WidgetConstants.FONT_SIZE_MIN) / WidgetConstants.FONT_SIZE_STEP).toInt() - 1,
         )
+        Spacer(Modifier.height(18.dp))
 
         SelectionField(
             title = stringResource(R.string.label_widget_text_weight),
@@ -113,16 +140,12 @@ fun FontStylePanel(
 }
 
 internal fun formatSize(size: Float): String =
-    "${snapFontSize(size).roundToInt()} sp"
+    "${snapFontSize(size).roundToInt()}SP"
 
 private fun snapFontSize(value: Float): Float {
     val snapped = (value / WidgetConstants.FONT_SIZE_STEP).roundToInt() * WidgetConstants.FONT_SIZE_STEP
     return snapped.coerceIn(WidgetConstants.FONT_SIZE_MIN, WidgetConstants.FONT_SIZE_MAX)
 }
-
-@Composable
-fun formatFontStyleSummary(color: Int, size: Float, weight: FontWeight): String =
-    "${formatSize(size)} · ${stringResource(weight.labelRes)} · ${String.format("#%08x", color)}"
 
 @Composable
 fun FontStyleColorDot(
@@ -133,7 +156,6 @@ fun FontStyleColorDot(
     Box(
         modifier = modifier
             .size(12.dp)
-            .border(width = 1.dp, color = MaterialTheme.colorScheme.outline, shape = shape)
             .clip(shape),
     ) {
         TransparencyCheckerboard(Modifier.fillMaxSize())
@@ -154,7 +176,10 @@ fun FontStyleSummary(
     Row(
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(formatSize(size))
+        Text(
+            text = formatSize(size),
+            color = AccentColor,
+        )
         Text(" · ")
         Text(stringResource(weight.labelRes))
         Text(" · ")

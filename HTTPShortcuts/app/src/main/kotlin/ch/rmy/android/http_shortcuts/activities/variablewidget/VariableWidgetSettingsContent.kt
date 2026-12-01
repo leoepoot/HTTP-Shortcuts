@@ -296,7 +296,7 @@ fun VariableWidgetSettingsContent(
         styleDialogTarget?.let { target ->
             when (target) {
                 VariableFontStyleTarget.TITLE -> FontStyleDialog(
-                    title = stringResource(R.string.label_widget_section_title),
+                    title = stringResource(R.string.label_widget_title_style),
                     color = viewState.titleColor,
                     size = viewState.titleSize,
                     weight = viewState.titleFontWeight,
@@ -306,7 +306,7 @@ fun VariableWidgetSettingsContent(
                     onDismiss = { styleDialogTarget = null },
                 )
                 VariableFontStyleTarget.VALUE -> FontStyleDialog(
-                    title = stringResource(R.string.label_widget_section_value),
+                    title = stringResource(R.string.label_widget_value_style),
                     color = viewState.valueColor,
                     size = viewState.valueSize,
                     weight = viewState.valueFontWeight,
@@ -316,7 +316,7 @@ fun VariableWidgetSettingsContent(
                     onDismiss = { styleDialogTarget = null },
                 )
                 VariableFontStyleTarget.UNIT -> FontStyleDialog(
-                    title = stringResource(R.string.label_widget_unit),
+                    title = stringResource(R.string.label_widget_unit_style),
                     color = viewState.unitColor,
                     size = viewState.unitSize,
                     weight = viewState.unitFontWeight,
@@ -326,7 +326,7 @@ fun VariableWidgetSettingsContent(
                     onDismiss = { styleDialogTarget = null },
                 )
                 VariableFontStyleTarget.SUBTITLE -> FontStyleDialog(
-                    title = stringResource(R.string.label_widget_section_subtitle),
+                    title = stringResource(R.string.label_widget_subtitle_style),
                     color = viewState.subtitleColor,
                     size = viewState.subtitleSize,
                     weight = viewState.subtitleFontWeight,

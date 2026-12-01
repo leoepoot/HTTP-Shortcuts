@@ -168,6 +168,8 @@
     <string name="label_post_param_value">Value</string>
     <!-- Generic dialog button: OK -->
     <string name="dialog_ok">OK</string>
+    <!-- Generic dialog button: Apply -->
+    <string name="dialog_apply">Apply</string>
     <!-- Generic button: Cancel -->
     <string name="dialog_cancel">Cancel</string>
     <!-- Generic button: remove -->

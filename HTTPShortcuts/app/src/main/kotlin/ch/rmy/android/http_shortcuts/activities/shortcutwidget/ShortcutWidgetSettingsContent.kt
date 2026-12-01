@@ -44,7 +44,7 @@ import ch.rmy.android.http_shortcuts.components.SettingsButton
 import ch.rmy.android.http_shortcuts.components.SettingsGroup
 import ch.rmy.android.http_shortcuts.components.Spacing
 import ch.rmy.android.http_shortcuts.components.VerticalSpacer
-import ch.rmy.android.http_shortcuts.components.formatFontStyleSummary
+import ch.rmy.android.http_shortcuts.components.FontStyleSummary
 import ch.rmy.android.http_shortcuts.data.domains.shortcuts.ShortcutId
 import ch.rmy.android.http_shortcuts.data.enums.FontWeight
 import ch.rmy.android.http_shortcuts.data.enums.PaddingType
@@ -193,7 +193,7 @@ fun ShortcutWidgetSettingsContent(
 
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
-                subtitle = formatFontStyleSummary(viewState.titleColor, viewState.titleSize, viewState.titleFontWeight),
+                subtitleContent = { FontStyleSummary(viewState.titleColor, viewState.titleSize, viewState.titleFontWeight) },
                 onClick = { styleDialogTarget = ShortcutFontStyleTarget.TITLE },
             )
         }
@@ -230,7 +230,7 @@ fun ShortcutWidgetSettingsContent(
 
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
-                subtitle = formatFontStyleSummary(viewState.subtitleColor, viewState.subtitleSize, viewState.subtitleFontWeight),
+                subtitleContent = { FontStyleSummary(viewState.subtitleColor, viewState.subtitleSize, viewState.subtitleFontWeight) },
                 onClick = { styleDialogTarget = ShortcutFontStyleTarget.SUBTITLE },
             )
         }
@@ -257,7 +257,7 @@ fun ShortcutWidgetSettingsContent(
         styleDialogTarget?.let { target ->
             when (target) {
                 ShortcutFontStyleTarget.TITLE -> FontStyleDialog(
-                    title = stringResource(R.string.label_widget_section_title),
+                    title = stringResource(R.string.label_widget_title_style),
                     color = viewState.titleColor,
                     size = viewState.titleSize,
                     weight = viewState.titleFontWeight,
@@ -267,7 +267,7 @@ fun ShortcutWidgetSettingsContent(
                     onDismiss = { styleDialogTarget = null },
                 )
                 ShortcutFontStyleTarget.SUBTITLE -> FontStyleDialog(
-                    title = stringResource(R.string.label_widget_section_subtitle),
+                    title = stringResource(R.string.label_widget_subtitle_style),
                     color = viewState.subtitleColor,
                     size = viewState.subtitleSize,
                     weight = viewState.subtitleFontWeight,

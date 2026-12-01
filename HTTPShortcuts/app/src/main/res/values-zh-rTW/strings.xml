@@ -168,6 +168,8 @@
     <string name="label_post_param_value">數值</string>
     <!-- Generic dialog button: OK -->
     <string name="dialog_ok">確定</string>
+    <!-- Generic dialog button: Apply -->
+    <string name="dialog_apply">應用</string>
     <!-- Generic button: Cancel -->
     <string name="dialog_cancel">取消</string>
     <!-- Generic button: remove -->
