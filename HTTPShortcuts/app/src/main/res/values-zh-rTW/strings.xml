@@ -1922,6 +1922,20 @@
     <!-- Error message, shown in when the user tries to run a "Termux" command from Scripting, but the HTTP Shortcuts app is in the background -->
     <!-- Label: shown above dropdown menu to select a variable for the Variable Widget -->
     <string name="label_variable_widget_select_variable">全域變數</string>
+    <!-- Label: Section title grouping the background and padding settings of the Variable Widget -->
+    <string name="label_widget_section_appearance">外觀</string>
+    <!-- Label: Title of the widget background selector card -->
+    <string name="label_widget_background">背景效果</string>
+    <!-- Label: Background mode option - fully transparent -->
+    <string name="label_widget_background_mode_none">全透明</string>
+    <!-- Label: Background mode option - select a custom color -->
+    <string name="label_widget_background_mode_color">選擇自訂顏色</string>
+    <!-- Label: Background mode option - select a custom image -->
+    <string name="label_widget_background_mode_image">選擇自訂圖片</string>
+    <!-- Label: Hint shown around the background preview when a color or image mode is selected but not yet configured -->
+    <string name="label_widget_background_click_to_select">點擊選擇</string>
+    <!-- Label: Title of the widget padding selector -->
+    <string name="label_widget_padding">內邊距</string>
     <!-- Label: shown above dropdown menu to select a shortcut that should be run when a specific Variable Widget is clicked -->
     <!-- Empty state instructions, shown in the editor for variable widgets when the user hasn't created any global variables of type "Static Variable" yet. -->
     <string name="empty_state_variable_widget">此小工具可讓您選定一個「%s」類型的全域變數，以便在您的主畫面顯示其數值。\n\n您尚未有任何此類變數。您可在應用程式的主功能表中建立。</string>

@@ -3,21 +3,25 @@ package ch.rmy.android.http_shortcuts.activities.variablewidget
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.weight
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.ripple
@@ -28,23 +32,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ch.rmy.android.framework.utils.FilePickerUtil
 import ch.rmy.android.http_shortcuts.R
 import ch.rmy.android.http_shortcuts.components.ColorPickerDialog
 import ch.rmy.android.http_shortcuts.components.FontSize
 import ch.rmy.android.http_shortcuts.components.FontStyleDialog
+import ch.rmy.android.http_shortcuts.components.FontStyleSummary
+import ch.rmy.android.http_shortcuts.components.SelectDialog
+import ch.rmy.android.http_shortcuts.components.SelectDialogEntry
 import ch.rmy.android.http_shortcuts.components.SelectionField
 import ch.rmy.android.http_shortcuts.components.SettingsButton
 import ch.rmy.android.http_shortcuts.components.SettingsGroup
 import ch.rmy.android.http_shortcuts.components.Spacing
 import ch.rmy.android.http_shortcuts.components.TopSelectionField
 import ch.rmy.android.http_shortcuts.components.VerticalSpacer
-import ch.rmy.android.http_shortcuts.components.formatFontStyleSummary
+import ch.rmy.android.http_shortcuts.components.WidgetBackgroundPreview
 import ch.rmy.android.http_shortcuts.data.domains.shortcuts.ShortcutId
 import ch.rmy.android.http_shortcuts.data.domains.variables.GlobalVariableId
 import ch.rmy.android.http_shortcuts.data.enums.FontWeight
@@ -52,6 +59,7 @@ import ch.rmy.android.http_shortcuts.data.enums.PaddingType
 import ch.rmy.android.http_shortcuts.data.enums.SubtitlePosition
 import ch.rmy.android.http_shortcuts.data.enums.WidgetBackgroundType
 import ch.rmy.android.http_shortcuts.icons.EditImageContract
+import ch.rmy.android.http_shortcuts.utils.ColorUtil.colorIntWithAlphaToHexString
 import ch.rmy.android.http_shortcuts.widget.WidgetConstants
 
 @Composable
@@ -146,9 +154,16 @@ fun VariableWidgetSettingsContent(
 
             VerticalSpacer(18.dp)
 
-            PaddingSelector(
-                padding = viewState.padding,
-                onPaddingChanged = onPaddingChanged,
+            SelectionField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.MEDIUM),
+                title = stringResource(R.string.label_widget_padding),
+                selectedKey = viewState.padding,
+                items = PaddingType.entries.map { type ->
+                    type to stringResource(type.labelRes)
+                },
+                onItemSelected = onPaddingChanged,
             )
         }
 
@@ -171,7 +186,7 @@ fun VariableWidgetSettingsContent(
 
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
-                subtitle = formatFontStyleSummary(viewState.titleColor, viewState.titleSize, viewState.titleFontWeight),
+                subtitleContent = { FontStyleSummary(viewState.titleColor, viewState.titleSize, viewState.titleFontWeight) },
                 icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.TITLE },
             )
@@ -182,7 +197,7 @@ fun VariableWidgetSettingsContent(
 
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
-                subtitle = formatFontStyleSummary(viewState.valueColor, viewState.valueSize, viewState.valueFontWeight),
+                subtitleContent = { FontStyleSummary(viewState.valueColor, viewState.valueSize, viewState.valueFontWeight) },
                 icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.VALUE },
             )
@@ -203,7 +218,7 @@ fun VariableWidgetSettingsContent(
 
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
-                subtitle = formatFontStyleSummary(viewState.unitColor, viewState.unitSize, viewState.unitFontWeight),
+                subtitleContent = { FontStyleSummary(viewState.unitColor, viewState.unitSize, viewState.unitFontWeight) },
                 icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.UNIT },
             )
@@ -228,7 +243,7 @@ fun VariableWidgetSettingsContent(
 
             SettingsButton(
                 title = stringResource(R.string.label_widget_text_style),
-                subtitle = formatFontStyleSummary(viewState.subtitleColor, viewState.subtitleSize, viewState.subtitleFontWeight),
+                subtitleContent = { FontStyleSummary(viewState.subtitleColor, viewState.subtitleSize, viewState.subtitleFontWeight) },
                 icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.SUBTITLE },
             )
@@ -331,6 +346,12 @@ private enum class VariableFontStyleTarget {
     SUBTITLE,
 }
 
+private enum class BackgroundMode {
+    NONE,
+    COLOR,
+    IMAGE,
+}
+
 @Composable
 private fun BackgroundSelector(
     background: WidgetBackgroundType?,
@@ -338,36 +359,128 @@ private fun BackgroundSelector(
     onColorSelected: (Int) -> Unit,
     onPickImage: () -> Unit,
 ) {
-    val isColor = background is WidgetBackgroundType.Color
-    val isImage = background is WidgetBackgroundType.Image
+    var mode by remember(background) {
+        mutableStateOf(
+            when (background) {
+                null -> BackgroundMode.NONE
+                is WidgetBackgroundType.Color -> BackgroundMode.COLOR
+                is WidgetBackgroundType.Image -> BackgroundMode.IMAGE
+            }
+        )
+    }
+    var modeDialogVisible by remember { mutableStateOf(false) }
     var colorDialogVisible by remember { mutableStateOf(false) }
 
-    Row(
+    val valueLabel = when (mode) {
+        BackgroundMode.NONE -> stringResource(R.string.label_widget_background_mode_none)
+        BackgroundMode.COLOR -> stringResource(R.string.label_widget_background_mode_color)
+        BackgroundMode.IMAGE -> stringResource(R.string.label_widget_background_mode_image)
+    }
+    val detail = when (val current = background) {
+        is WidgetBackgroundType.Color -> "#${current.color.colorIntWithAlphaToHexString()}"
+        is WidgetBackgroundType.Image -> current.fileName
+        null -> null
+    }
+
+    Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(Spacing.MEDIUM),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.SMALL),
+            .padding(horizontal = Spacing.MEDIUM)
+            .clickableWithRipple { modeDialogVisible = true },
+        shape = RoundedCornerShape(4.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
-        BackgroundOption(
-            label = stringResource(R.string.label_widget_background_none),
-            selected = background == null,
-            onClick = onNoneSelected,
-        )
-        BackgroundOption(
-            label = stringResource(R.string.label_widget_background_color),
-            selected = isColor,
-            color = if (isColor) Color((background as WidgetBackgroundType.Color).color) else null,
-            onClick = { colorDialogVisible = true },
-        )
-        BackgroundOption(
-            label = stringResource(R.string.label_widget_background_image),
-            selected = isImage,
-            onClick = onPickImage,
-        )
+        Row(
+            modifier = Modifier.padding(Spacing.MEDIUM),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (mode == BackgroundMode.NONE) {
+                WidgetBackgroundPreview(background)
+            } else {
+                BackgroundEditFrame(
+                    background = background,
+                    onClick = {
+                        when (mode) {
+                            BackgroundMode.COLOR -> colorDialogVisible = true
+                            BackgroundMode.IMAGE -> onPickImage()
+                            BackgroundMode.NONE -> Unit
+                        }
+                    },
+                )
+            }
+            Spacer(Modifier.width(Spacing.MEDIUM))
+            Column(
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(
+                    text = stringResource(R.string.label_widget_background),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = valueLabel,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                if (detail != null) {
+                    Text(
+                        text = detail,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Icon(
+                painter = painterResource(R.drawable.outline_arrow_drop_down_24),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+
+    if (modeDialogVisible) {
+        SelectDialog(
+            title = stringResource(R.string.label_widget_background),
+            onDismissRequest = { modeDialogVisible = false },
+        ) { horizontalPadding ->
+            SelectDialogEntry(
+                horizontalPadding = horizontalPadding,
+                label = stringResource(R.string.label_widget_background_mode_none),
+                checked = mode == BackgroundMode.NONE,
+                useRadios = true,
+                onClick = {
+                    mode = BackgroundMode.NONE
+                    modeDialogVisible = false
+                    onNoneSelected()
+                },
+            )
+            SelectDialogEntry(
+                horizontalPadding = horizontalPadding,
+                label = stringResource(R.string.label_widget_background_mode_color),
+                checked = mode == BackgroundMode.COLOR,
+                useRadios = true,
+                onClick = {
+                    mode = BackgroundMode.COLOR
+                    modeDialogVisible = false
+                },
+            )
+            SelectDialogEntry(
+                horizontalPadding = horizontalPadding,
+                label = stringResource(R.string.label_widget_background_mode_image),
+                checked = mode == BackgroundMode.IMAGE,
+                useRadios = true,
+                onClick = {
+                    mode = BackgroundMode.IMAGE
+                    modeDialogVisible = false
+                },
+            )
+        }
     }
 
     if (colorDialogVisible) {
         ColorPickerDialog(
+            initialColor = (background as? WidgetBackgroundType.Color)?.color,
             withAlpha = true,
             onColorSelected = { color ->
                 colorDialogVisible = false
@@ -379,75 +492,27 @@ private fun BackgroundSelector(
 }
 
 @Composable
-private fun BackgroundOption(
-    label: String,
-    selected: Boolean,
-    color: Color? = null,
+private fun BackgroundEditFrame(
+    background: WidgetBackgroundType?,
     onClick: () -> Unit,
 ) {
+    val shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
     Column(
+        modifier = Modifier
+            .size(width = 60.dp, height = 79.dp)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), shape)
+            .clickableWithRipple(onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .clickableWithRipple(onClick)
-            .padding(Spacing.SMALL),
     ) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .background(
-                    color ?: Color.Gray.copy(alpha = 0.3f),
-                    RoundedCornerShape(8.dp),
-                )
-                .borderIfSelected(selected),
-        )
-        VerticalSpacer(Spacing.TINY)
+        Spacer(Modifier.height(3.dp))
+        WidgetBackgroundPreview(background)
+        Spacer(Modifier.weight(1f))
         Text(
-            text = label,
+            text = stringResource(R.string.label_widget_background_click_to_select),
             style = MaterialTheme.typography.labelSmall,
-            maxLines = 1,
-        )
-    }
-}
-
-@Composable
-private fun PaddingSelector(
-    padding: PaddingType,
-    onPaddingChanged: (PaddingType) -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = Spacing.MEDIUM),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.SMALL),
-    ) {
-        PaddingType.entries.forEach { type ->
-            PaddingOption(
-                modifier = Modifier.weight(1f),
-                label = stringResource(type.labelRes),
-                selected = padding == type,
-                onClick = { onPaddingChanged(type) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun PaddingOption(
-    modifier: Modifier = Modifier,
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    Box(
-        modifier = modifier
-            .clickableWithRipple(onClick)
-            .padding(Spacing.SMALL),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(bottom = 6.dp),
         )
     }
 }
@@ -461,17 +526,3 @@ private fun Modifier.clickableWithRipple(onClick: () -> Unit): Modifier =
             onClick = onClick,
         )
     )
-
-@Composable
-private fun Modifier.borderIfSelected(selected: Boolean): Modifier =
-    if (selected) {
-        this.then(
-            Modifier.border(
-                width = 3.dp,
-                color = MaterialTheme.colorScheme.primary,
-                shape = RoundedCornerShape(8.dp),
-            )
-        )
-    } else {
-        this
-    }

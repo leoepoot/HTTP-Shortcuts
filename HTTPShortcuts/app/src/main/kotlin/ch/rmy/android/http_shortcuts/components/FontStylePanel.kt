@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -24,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import ch.rmy.android.http_shortcuts.R
 import ch.rmy.android.http_shortcuts.data.enums.FontWeight
+import ch.rmy.android.http_shortcuts.utils.ColorUtil.colorIntWithAlphaToHexString
 import ch.rmy.android.http_shortcuts.widget.WidgetConstants
 
 @Composable
@@ -119,3 +122,43 @@ private fun snapFontSize(value: Float): Float {
 @Composable
 fun formatFontStyleSummary(color: Int, size: Float, weight: FontWeight): String =
     "${formatSize(size)} · ${stringResource(weight.labelRes)} · ${String.format("#%08x", color)}"
+
+@Composable
+fun FontStyleColorDot(
+    color: Int,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(4.dp)
+    Box(
+        modifier = modifier
+            .size(12.dp)
+            .border(width = 1.dp, color = MaterialTheme.colorScheme.outline, shape = shape)
+            .clip(shape),
+    ) {
+        TransparencyCheckerboard(Modifier.fillMaxSize())
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color(color)),
+        )
+    }
+}
+
+@Composable
+fun FontStyleSummary(
+    color: Int,
+    size: Float,
+    weight: FontWeight,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(formatSize(size))
+        Text(" · ")
+        Text(stringResource(weight.labelRes))
+        Text(" · ")
+        FontStyleColorDot(color)
+        Spacer(Modifier.width(Spacing.TINY))
+        Text("#${color.colorIntWithAlphaToHexString()}")
+    }
+}

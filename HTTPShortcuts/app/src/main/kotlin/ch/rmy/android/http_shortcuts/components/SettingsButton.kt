@@ -20,12 +20,14 @@ fun SettingsButton(
     subtitle: String? = null,
     icon: Painter? = null,
     enabled: Boolean = true,
+    subtitleContent: (@Composable () -> Unit)? = null,
     onClick: () -> Unit,
 ) {
     SettingsButton(
         title,
         subtitle,
         iconContent = icon?.let { { Icon(icon, contentDescription = null) } },
+        subtitleContent = subtitleContent,
         enabled,
         onClick,
     )
@@ -36,21 +38,23 @@ private fun SettingsButton(
     title: String,
     subtitle: String? = null,
     iconContent: (@Composable () -> Unit)? = null,
+    subtitleContent: (@Composable () -> Unit)? = null,
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
     ListItem(
         leadingContent = iconContent,
         headlineContent = { Text(title) },
-        supportingContent = subtitle?.let {
-            {
-                Text(
-                    text = it,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        },
+        supportingContent = subtitleContent
+            ?: subtitle?.let {
+                {
+                    Text(
+                        text = it,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            },
         colors = if (enabled) {
             ListItemDefaults.colors()
         } else {
