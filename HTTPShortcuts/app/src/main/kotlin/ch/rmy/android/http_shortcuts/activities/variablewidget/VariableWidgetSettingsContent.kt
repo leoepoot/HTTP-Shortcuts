@@ -235,7 +235,7 @@ fun VariableWidgetSettingsContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = Spacing.MEDIUM),
-                label = { Text(stringResource(R.string.label_widget_custom_subtitle)) },
+                label = { Text(stringResource(R.string.label_variable_widget_description)) },
                 value = viewState.subtitleText,
                 onValueChange = onSubtitleTextChanged,
                 singleLine = true,

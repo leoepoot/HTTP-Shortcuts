@@ -1992,7 +1992,7 @@
     <!-- Label: shown above dropdown menu to select a variable for the Variable Widget -->
     <string name="label_variable_widget_select_variable">全局变量</string>
     <!-- Label: shown above dropdown menu to select a shortcut that should be run when a specific Variable Widget is clicked -->
-    <string name="label_variable_widget_select_shortcut">单击时运行快捷方式</string>
+    <string name="label_variable_widget_select_shortcut">轻触小部件运行快捷方式</string>
     <!-- Option in the "When clicked, run shortcut" dropdown: no shortcut is triggered on click -->
     <string name="label_variable_widget_no_trigger">不触发</string>
     <!-- Label: Section title grouping the title and value settings for the Variable Widget -->
@@ -2006,7 +2006,7 @@
     <!-- Label: Title of the widget background selector card -->
     <string name="label_widget_background">背景效果</string>
     <!-- Label: Background mode option - fully transparent -->
-    <string name="label_widget_background_mode_none">全透明</string>
+    <string name="label_widget_background_mode_none">透明</string>
     <!-- Label: Background mode option - select a custom color -->
     <string name="label_widget_background_mode_color">选择自定义颜色</string>
     <!-- Label: Background mode option - select a custom image -->
@@ -2050,7 +2050,7 @@
     <!-- Hint explaining that the subtitle is only shown on wider widgets and when not empty -->
     <string name="label_widget_subtitle_hint">副标题仅在较宽的小部件上且不为空时显示。</string>
     <!-- Label: Title of the subtitle position selector -->
-    <string name="label_widget_subtitle_position">副标题位置</string>
+    <string name="label_widget_subtitle_position">描述位置</string>
     <!-- Option in subtitle position drop down: top end (top right in LTR) -->
     <string name="label_widget_subtitle_position_top_end">右上角</string>
     <!-- Option in subtitle position drop down: bottom end (bottom right in LTR) -->
@@ -2102,7 +2102,9 @@
     <!-- Toast message shown after the Restore process was successful and the user's shortcuts, variables etc. were restored -->
     <string name="message_data_restored">数据恢复成功。</string>
     <!-- label, shown in variable widget editor, to allow the user to enter a title that will be shown on the widget variable -->
-    <string name="label_variable_widget_title">小部件标题</string>
+    <string name="label_variable_widget_title">标题</string>
+    <!-- Label: Text field for the variable widget description/subtitle, shown only when non-empty -->
+    <string name="label_variable_widget_description">描述（留空则不显示）</string>
     <!-- Title of setting on troubleshooting screen, for enabling/disabling certain performance optimizations -->
     <string name="settings_performance_optimizations">性能优化</string>
     <!-- Option in "Performance Optimizations" setting, to enable them (for simple shortcuts) -->

@@ -1361,7 +1361,7 @@
     <!-- Label: Input field for the unit displayed after the widget value -->
     <string name="label_widget_unit">Unit</string>
     <!-- Label: Selector for the subtitle position on the widget -->
-    <string name="label_widget_subtitle_position">Subtitle Position</string>
+    <string name="label_widget_subtitle_position">Description Position</string>
     <!-- Label: Subtitle position option - top right corner -->
     <string name="label_widget_subtitle_position_top_end">Top Right</string>
     <!-- Label: Subtitle position option - bottom right corner -->
@@ -2099,7 +2099,7 @@
     <!-- Label: shown above dropdown menu to select a variable for the Variable Widget -->
     <string name="label_variable_widget_select_variable">Global Variable</string>
     <!-- Label: shown above dropdown menu to select a shortcut that should be run when a specific Variable Widget is clicked -->
-    <string name="label_variable_widget_select_shortcut">When clicked, run shortcut</string>
+    <string name="label_variable_widget_select_shortcut">Tap widget to run shortcut</string>
     <!-- Option in the "When clicked, run shortcut" dropdown: no shortcut is triggered on click -->
     <string name="label_variable_widget_no_trigger">No trigger</string>
     <!-- Empty state instructions, shown in the editor for variable widgets when the user hasn't created any global variables of type "Static Variable" yet. -->
@@ -2123,7 +2123,9 @@
     <!-- Toast message shown after the Restore process was successful and the user's shortcuts, variables etc. were restored -->
     <string name="message_data_restored">Data successfully restored.</string>
     <!-- label, shown in variable widget editor, to allow the user to enter a title that will be shown on the widget variable -->
-    <string name="label_variable_widget_title">Widget Title</string>
+    <string name="label_variable_widget_title">Title</string>
+    <!-- Label: Text field for the variable widget description/subtitle, shown only when non-empty -->
+    <string name="label_variable_widget_description">Description (leave empty to hide)</string>
     <!-- Title of setting on troubleshooting screen, for enabling/disabling certain performance optimizations -->
     <string name="settings_performance_optimizations">Performance Optimizations</string>
     <!-- Option in "Performance Optimizations" setting, to enable them (for simple shortcuts) -->
