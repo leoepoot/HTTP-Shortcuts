@@ -1993,6 +1993,8 @@
     <string name="label_variable_widget_select_variable">全局变量</string>
     <!-- Label: shown above dropdown menu to select a shortcut that should be run when a specific Variable Widget is clicked -->
     <string name="label_variable_widget_select_shortcut">单击时运行快捷方式</string>
+    <!-- Option in the "When clicked, run shortcut" dropdown: no shortcut is triggered on click -->
+    <string name="label_variable_widget_no_trigger">不触发</string>
     <!-- Label: Section title grouping the title and value settings for the Variable Widget -->
     <string name="label_widget_section_main_content">主要内容</string>
     <!-- Label: Section title for the subtitle / additional text settings of the Variable Widget -->
@@ -2061,6 +2063,14 @@
     <string name="label_widget_text_size">字号</string>
     <!-- Label: Title of the text style selector row -->
     <string name="label_widget_text_style">文字样式</string>
+    <!-- Title of the text style row for the widget title -->
+    <string name="label_widget_title_style">标题样式</string>
+    <!-- Title of the text style row for the widget value -->
+    <string name="label_widget_value_style">数值样式</string>
+    <!-- Title of the text style row for the widget unit -->
+    <string name="label_widget_unit_style">单位样式</string>
+    <!-- Title of the text style row for the widget subtitle -->
+    <string name="label_widget_subtitle_style">描述样式</string>
     <!-- Label: Weight option in the text style dialog -->
     <string name="label_widget_text_weight">字重</string>
     <!-- Label: Color option in the title style dialog -->

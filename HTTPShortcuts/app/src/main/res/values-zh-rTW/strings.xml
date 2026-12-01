@@ -1942,6 +1942,10 @@
     <!-- Error message, shown in when the user tries to run a "Termux" command from Scripting, but the HTTP Shortcuts app is in the background -->
     <!-- Label: shown above dropdown menu to select a variable for the Variable Widget -->
     <string name="label_variable_widget_select_variable">全域變數</string>
+    <!-- Label: shown above dropdown menu to select a shortcut that should be run when a specific Variable Widget is clicked -->
+    <string name="label_variable_widget_select_shortcut">單擊時執行捷徑</string>
+    <!-- Option in the "When clicked, run shortcut" dropdown: no shortcut is triggered on click -->
+    <string name="label_variable_widget_no_trigger">不觸發</string>
     <!-- Label: Section title grouping the background and padding settings of the Variable Widget -->
     <string name="label_widget_section_appearance">外觀</string>
     <!-- Label: Title of the widget background selector card -->
@@ -2010,6 +2014,14 @@
     <string name="label_widget_text_size">字級</string>
     <!-- Label: Title of the text style selector row -->
     <string name="label_widget_text_style">文字樣式</string>
+    <!-- Title of the text style row for the widget title -->
+    <string name="label_widget_title_style">標題樣式</string>
+    <!-- Title of the text style row for the widget value -->
+    <string name="label_widget_value_style">數值樣式</string>
+    <!-- Title of the text style row for the widget unit -->
+    <string name="label_widget_unit_style">單位樣式</string>
+    <!-- Title of the text style row for the widget subtitle -->
+    <string name="label_widget_subtitle_style">描述樣式</string>
     <!-- Label: Weight option in the text style dialog -->
     <string name="label_widget_text_weight">字重</string>
     <!-- Label: Color option in the title style dialog -->

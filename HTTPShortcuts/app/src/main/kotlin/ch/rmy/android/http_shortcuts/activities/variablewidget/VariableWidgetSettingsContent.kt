@@ -185,7 +185,7 @@ fun VariableWidgetSettingsContent(
             )
 
             SettingsButton(
-                title = stringResource(R.string.label_widget_text_style),
+                title = stringResource(R.string.label_widget_title_style),
                 subtitleContent = { FontStyleSummary(viewState.titleColor, viewState.titleSize, viewState.titleFontWeight) },
                 icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.TITLE },
@@ -196,7 +196,7 @@ fun VariableWidgetSettingsContent(
             VerticalSpacer(18.dp)
 
             SettingsButton(
-                title = stringResource(R.string.label_widget_text_style),
+                title = stringResource(R.string.label_widget_value_style),
                 subtitleContent = { FontStyleSummary(viewState.valueColor, viewState.valueSize, viewState.valueFontWeight) },
                 icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.VALUE },
@@ -217,7 +217,7 @@ fun VariableWidgetSettingsContent(
             )
 
             SettingsButton(
-                title = stringResource(R.string.label_widget_text_style),
+                title = stringResource(R.string.label_widget_unit_style),
                 subtitleContent = { FontStyleSummary(viewState.unitColor, viewState.unitSize, viewState.unitFontWeight) },
                 icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.UNIT },
@@ -242,7 +242,7 @@ fun VariableWidgetSettingsContent(
             )
 
             SettingsButton(
-                title = stringResource(R.string.label_widget_text_style),
+                title = stringResource(R.string.label_widget_subtitle_style),
                 subtitleContent = { FontStyleSummary(viewState.subtitleColor, viewState.subtitleSize, viewState.subtitleFontWeight) },
                 icon = painterResource(R.drawable.outline_palette_24),
                 onClick = { styleDialogTarget = VariableFontStyleTarget.SUBTITLE },
@@ -281,7 +281,7 @@ fun VariableWidgetSettingsContent(
                 title = stringResource(R.string.label_variable_widget_select_shortcut),
                 selectedKey = viewState.shortcutId,
                 items = buildList {
-                    add(null to "---")
+                    add(null to stringResource(R.string.label_variable_widget_no_trigger))
                     viewState.selectableShortcuts.forEach { shortcut ->
                         add(shortcut.shortcutId to shortcut.name)
                     }

@@ -1330,6 +1330,14 @@
     <string name="label_widget_text_weight">Weight</string>
     <!-- Label: Button that opens the font style popup (color/size/weight) for a widget text element -->
     <string name="label_widget_text_style">Text Style</string>
+    <!-- Title of the text style row for the widget title -->
+    <string name="label_widget_title_style">Title Style</string>
+    <!-- Title of the text style row for the widget value -->
+    <string name="label_widget_value_style">Value Style</string>
+    <!-- Title of the text style row for the widget unit -->
+    <string name="label_widget_unit_style">Unit Style</string>
+    <!-- Title of the text style row for the widget subtitle -->
+    <string name="label_widget_subtitle_style">Subtitle Style</string>
     <!-- Label: Option for the thinnest font weight -->
     <string name="label_font_weight_thin">Thin</string>
     <!-- Label: Option for an extra-light font weight -->
@@ -2092,6 +2100,8 @@
     <string name="label_variable_widget_select_variable">Global Variable</string>
     <!-- Label: shown above dropdown menu to select a shortcut that should be run when a specific Variable Widget is clicked -->
     <string name="label_variable_widget_select_shortcut">When clicked, run shortcut</string>
+    <!-- Option in the "When clicked, run shortcut" dropdown: no shortcut is triggered on click -->
+    <string name="label_variable_widget_no_trigger">No trigger</string>
     <!-- Empty state instructions, shown in the editor for variable widgets when the user hasn't created any global variables of type "Static Variable" yet. -->
     <string name="empty_state_variable_widget">With this widget you can display the value of a global variable of type \“%s\” on your home screen.\n\nYou don\'t have any such variables yet. You can create them from the app\'s main menu.</string>
     <!-- Label: shown above dropdown menu to select the shortcut that a Shortcut Widget should be bound to -->
