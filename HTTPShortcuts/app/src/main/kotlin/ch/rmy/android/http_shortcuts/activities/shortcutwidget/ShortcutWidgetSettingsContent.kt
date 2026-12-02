@@ -160,7 +160,8 @@ fun ShortcutWidgetSettingsContent(
                     verticalArrangement = Arrangement.spacedBy(Spacing.SMALL),
                     modifier = Modifier.padding(Spacing.MEDIUM),
                 ) {
-                    Text(text = stringResource(R.string.label_widget_icon_size))
+                    val iconSizeDp = (WidgetConstants.WIDGET_ICON_BASE_SIZE_DP * viewState.iconScale).toInt()
+                    Text(text = "${stringResource(R.string.label_widget_icon_size)} · ${iconSizeDp}DP")
                     OrderedOptionsSlider(
                         modifier = Modifier.fillMaxWidth(),
                         options = ICON_SCALE_OPTIONS,

@@ -5,6 +5,10 @@ import ch.rmy.android.http_shortcuts.data.enums.FontWeight
 object WidgetConstants {
     val ICON_SCALE_OPTIONS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
 
+    // Base size (in dp) of the shortcut widget icon ImageView, matching @id/widget_icon in res/layout/shortcut_widget.xml.
+    // The rendered icon size = WIDGET_ICON_BASE_SIZE_DP * iconScale (applied via scaleX/scaleY).
+    const val WIDGET_ICON_BASE_SIZE_DP = 52
+
     const val FONT_SIZE_MIN = 6f
     const val FONT_SIZE_MAX = 48f
     const val FONT_SIZE_STEP = 2f
