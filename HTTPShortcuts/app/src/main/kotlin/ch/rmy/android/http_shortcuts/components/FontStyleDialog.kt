@@ -3,6 +3,7 @@ package ch.rmy.android.http_shortcuts.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -64,10 +65,11 @@ fun FontStyleDialog(
                     weight = weight,
                     onWeightChanged = onWeightChanged,
                 )
+                Spacer(Modifier.height(28.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(end = 8.dp, bottom = 8.dp),
+                        .padding(end = 8.dp, bottom = 28.dp),
                     horizontalArrangement = Arrangement.End,
                 ) {
                     TextButton(onClick = onDismiss) {

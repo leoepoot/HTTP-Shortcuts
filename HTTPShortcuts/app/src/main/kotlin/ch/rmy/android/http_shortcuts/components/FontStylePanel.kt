@@ -55,8 +55,7 @@ fun FontStylePanel(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onColorButtonClicked)
-                .padding(vertical = 8.dp),
+                .clickable(onClick = onColorButtonClicked),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -87,6 +86,7 @@ fun FontStylePanel(
                 )
             }
         }
+        Spacer(Modifier.height(18.dp))
 
         Box(
             modifier = Modifier
