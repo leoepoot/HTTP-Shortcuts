@@ -6,7 +6,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import ch.rmy.android.http_shortcuts.R
 import ch.rmy.android.http_shortcuts.components.BackButton
-import ch.rmy.android.http_shortcuts.components.ColorPickerDialog
 import ch.rmy.android.http_shortcuts.components.SimpleScaffold
 import ch.rmy.android.http_shortcuts.components.ToolbarIcon
 import ch.rmy.android.http_shortcuts.components.bindViewModel
@@ -34,6 +33,7 @@ fun ShortcutWidgetSettingsScreen(
         actions = {
             ToolbarIcon(
                 painterResource(R.drawable.outline_check_24),
+                enabled = state?.isSaveEnabled == true,
                 contentDescription = stringResource(R.string.action_create_widget),
                 onClick = viewModel::onCreateButtonClicked,
             )
@@ -42,31 +42,19 @@ fun ShortcutWidgetSettingsScreen(
         ShortcutWidgetSettingsContent(
             viewState = viewState,
             onShortcutSelected = viewModel::onShortcutSelected,
-            onShowLabelChanged = viewModel::onShowLabelChanged,
             onShowIconChanged = viewModel::onShowIconChanged,
-            onLabelColorButtonClicked = viewModel::onLabelColorButtonClicked,
             onIconScaleChanged = viewModel::onIconScaleChanged,
             onBackgroundSelected = viewModel::onBackgroundSelected,
             onBackgroundImagePicked = viewModel::onBackgroundImagePicked,
             onTitleSizeChanged = viewModel::onTitleSizeChanged,
             onTitleColorChanged = viewModel::onTitleColorChanged,
             onTitleFontWeightChanged = viewModel::onTitleFontWeightChanged,
-            onTitleSourceChanged = viewModel::onTitleSourceChanged,
             onTitleTextChanged = viewModel::onTitleTextChanged,
-            onSubtitleSourceChanged = viewModel::onSubtitleSourceChanged,
             onSubtitleTextChanged = viewModel::onSubtitleTextChanged,
             onSubtitleSizeChanged = viewModel::onSubtitleSizeChanged,
             onSubtitleColorChanged = viewModel::onSubtitleColorChanged,
             onSubtitleFontWeightChanged = viewModel::onSubtitleFontWeightChanged,
             onPaddingChanged = viewModel::onPaddingChanged,
-        )
-    }
-
-    if (state?.colorDialogVisible == true && state.colorDialogTarget == ColorTarget.LABEL) {
-        ColorPickerDialog(
-            initialColor = state.labelColor,
-            onColorSelected = viewModel::onLabelColorSelected,
-            onDismissRequested = viewModel::onDialogDismissalRequested,
         )
     }
 }

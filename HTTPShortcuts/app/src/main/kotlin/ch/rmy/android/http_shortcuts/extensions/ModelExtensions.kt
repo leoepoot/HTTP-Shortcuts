@@ -1,7 +1,6 @@
 package ch.rmy.android.http_shortcuts.extensions
 
 import android.content.Context
-import android.graphics.Color
 import androidx.compose.runtime.Stable
 import ch.rmy.android.framework.extensions.fromHexString
 import ch.rmy.android.framework.extensions.takeUnlessEmpty
@@ -16,7 +15,6 @@ import ch.rmy.android.http_shortcuts.data.models.CertificatePin as CertificatePi
 import ch.rmy.android.http_shortcuts.data.models.GlobalVariable
 import ch.rmy.android.http_shortcuts.data.models.Section
 import ch.rmy.android.http_shortcuts.data.models.Shortcut
-import ch.rmy.android.http_shortcuts.data.models.ShortcutWidget
 import ch.rmy.android.http_shortcuts.http.CertificatePin as HttpCertificatePin
 
 @JvmName(name = "shortcutIds")
@@ -63,9 +61,6 @@ fun CertificatePinModel.toCertificatePin(): HttpCertificatePin =
         pattern = pattern,
         hash = hash.fromHexString(),
     )
-
-fun ShortcutWidget.labelColorInt() =
-    labelColor?.let(Color::parseColor) ?: Color.WHITE
 
 suspend fun ShortcutRepository.shouldUseForegroundService(shortcutId: ShortcutId): Boolean =
     try {

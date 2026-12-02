@@ -88,10 +88,12 @@ constructor(
         )
 
     fun onVariableSelected(variableId: GlobalVariableId?) = runAction {
+        val variable = constants.find { it.id == variableId }
         updateViewState {
             copy(
                 selectedVariable = selectableVariables.find { it.variableId == variableId },
-                variableValue = constants.find { it.id == variableId }?.value,
+                variableValue = variable?.value,
+                title = if (title.isBlank()) variable?.key ?: "" else title,
             )
         }
     }

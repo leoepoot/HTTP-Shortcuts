@@ -1267,7 +1267,7 @@
     <!-- Label: Section title for widget appearance settings (background, padding) -->
     <string name="label_widget_section_appearance">Appearance</string>
     <!-- Label: Section title for widget icon settings -->
-    <string name="label_widget_section_icon">Icon</string>
+    <string name="label_widget_section_icon">Icon Settings</string>
     <!-- Label: Section title for widget title settings -->
     <string name="label_widget_section_title">Title</string>
     <!-- Label: Section title for widget subtitle settings -->
@@ -2107,7 +2107,7 @@
     <!-- Empty state instructions, shown in the editor for variable widgets when the user hasn't created any global variables of type "Static Variable" yet. -->
     <string name="empty_state_variable_widget">With this widget you can display the value of a global variable of type \“%s\” on your home screen.\n\nYou don\'t have any such variables yet. You can create them from the app\'s main menu.</string>
     <!-- Label: shown above dropdown menu to select the shortcut that a Shortcut Widget should be bound to -->
-    <string name="label_shortcut_widget_select_shortcut">Shortcut</string>
+    <string name="label_shortcut_widget_select_shortcut">Tap widget to run shortcut</string>
     <!-- Empty state instructions, shown in the editor for shortcut widgets when the user hasn't created any shortcuts yet. -->
     <string name="empty_state_shortcut_widget">With this widget you can place a shortcut on your home screen and trigger it with a single tap.\n\nYou don\'t have any shortcuts yet. You can create them from the app\'s main menu.</string>
     <!-- Error message, shown when app is updated after a long time and data can not be restored, instructs the user how to recover the app data -->
@@ -2124,8 +2124,8 @@
     <string name="message_delete_all">You are about to delete all of your shortcuts, variables, etc. This can not be undone. Continue?</string>
     <!-- Toast message shown after the Restore process was successful and the user's shortcuts, variables etc. were restored -->
     <string name="message_data_restored">Data successfully restored.</string>
-    <!-- label, shown in variable widget editor, to allow the user to enter a title that will be shown on the widget variable -->
-    <string name="label_variable_widget_title">Title</string>
+    <!-- label, shown in variable & shortcut widget editors, for the widget title; shown only when non-empty -->
+    <string name="label_variable_widget_title">Title (leave empty to hide)</string>
     <!-- Label: Text field for the variable widget description/subtitle, shown only when non-empty -->
     <string name="label_variable_widget_description">Description (leave empty to hide)</string>
     <!-- Title of setting on troubleshooting screen, for enabling/disabling certain performance optimizations -->

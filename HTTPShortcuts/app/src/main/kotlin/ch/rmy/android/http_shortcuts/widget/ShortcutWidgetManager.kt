@@ -17,7 +17,6 @@ import ch.rmy.android.http_shortcuts.data.domains.widgets.ShortcutWidgetsReposit
 import ch.rmy.android.http_shortcuts.data.enums.FontWeight
 import ch.rmy.android.http_shortcuts.data.enums.PaddingType
 import ch.rmy.android.http_shortcuts.data.enums.ShortcutTriggerType
-import ch.rmy.android.http_shortcuts.data.enums.WidgetTextSource
 import ch.rmy.android.http_shortcuts.data.models.Shortcut
 import ch.rmy.android.http_shortcuts.data.models.ShortcutWidget
 import ch.rmy.android.http_shortcuts.utils.IconUtil
@@ -103,20 +102,15 @@ constructor(
                 views.setViewVisibility(R.id.widget_icon, View.GONE)
             }
 
-            val titleText = when (shortcutWidget.titleSource ?: WidgetTextSource.DEFAULT_TITLE) {
-                WidgetTextSource.SHORTCUT_NAME -> shortcut.name
-                WidgetTextSource.CUSTOM -> shortcutWidget.titleText.orEmpty()
-                else -> shortcut.name
-            }
+            val titleText = shortcutWidget.titleText.orEmpty()
             val titleFontWeight = (shortcutWidget.titleFontWeight?.let { FontWeight.fromWeight(it) } ?: WidgetConstants.DEFAULT_TITLE_FONT_WEIGHT).weight
 
-            if (shortcutWidget.showLabel && titleText.isNotEmpty()) {
+            if (titleText.isNotEmpty()) {
                 views.setViewVisibility(R.id.widget_title, View.VISIBLE)
                 views.setTextViewTextWithFontWeight(R.id.widget_title, titleText, titleFontWeight)
                 val titleSize = shortcutWidget.titleSize ?: WidgetConstants.DEFAULT_TITLE_SIZE
                 views.setTextViewTextSize(R.id.widget_title, COMPLEX_UNIT_SP, titleSize)
                 val titleColor = shortcutWidget.titleColor?.let { parseColorSafe(it) }
-                    ?: shortcutWidget.labelColor?.let { parseColorSafe(it) }
                     ?: WidgetConstants.DEFAULT_TITLE_COLOR
                 views.setTextColor(R.id.widget_title, titleColor)
                 views.setTextViewFontWeight(R.id.widget_title, titleFontWeight)
@@ -124,11 +118,7 @@ constructor(
                 views.setViewVisibility(R.id.widget_title, View.GONE)
             }
 
-            val subtitleText = when (shortcutWidget.subtitleSource ?: WidgetTextSource.DEFAULT_SUBTITLE) {
-                WidgetTextSource.SHORTCUT_DESCRIPTION -> shortcut.description
-                WidgetTextSource.CUSTOM -> shortcutWidget.subtitleText.orEmpty()
-                else -> shortcut.description
-            }
+            val subtitleText = shortcutWidget.subtitleText.orEmpty()
             val subtitleFontWeight = (shortcutWidget.subtitleFontWeight?.let { FontWeight.fromWeight(it) } ?: WidgetConstants.DEFAULT_SUBTITLE_FONT_WEIGHT).weight
 
             if (subtitleText.isNotEmpty()) {

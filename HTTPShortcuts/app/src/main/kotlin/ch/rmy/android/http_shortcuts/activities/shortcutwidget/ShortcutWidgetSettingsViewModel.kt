@@ -13,7 +13,6 @@ import ch.rmy.android.http_shortcuts.data.enums.PaddingType
 import ch.rmy.android.http_shortcuts.data.enums.WidgetBackgroundType
 import ch.rmy.android.http_shortcuts.data.enums.WidgetTextSource
 import ch.rmy.android.http_shortcuts.data.models.Shortcut
-import ch.rmy.android.http_shortcuts.extensions.labelColorInt
 import ch.rmy.android.http_shortcuts.navigation.NavigationDestination
 import ch.rmy.android.http_shortcuts.widget.WidgetConstants
 import ch.rmy.android.http_shortcuts.widget.WidgetImageUtil
@@ -46,19 +45,15 @@ constructor(
             ?: shortcuts.firstOrNull()?.id
 
         return ShortcutWidgetSettingsViewState(
-            showLabel = widget?.showLabel != false,
             showIcon = widget?.showIcon != false,
-            labelColor = widget?.labelColorInt() ?: Color.WHITE,
             iconScale = widget?.iconScale ?: 1f,
             selectableShortcuts = selectableShortcuts,
             selectedShortcutId = selectedShortcutId,
             background = widget?.background ?: WidgetBackgroundType.Color(WidgetConstants.DEFAULT_BACKGROUND_COLOR),
+            titleText = widget?.titleText ?: "",
             titleSize = widget?.titleSize ?: WidgetConstants.DEFAULT_TITLE_SIZE,
             titleColor = widget?.titleColor?.let { runCatching { Color.parseColor(it) }.getOrNull() } ?: WidgetConstants.DEFAULT_TITLE_COLOR,
             titleFontWeight = widget?.titleFontWeight?.let { FontWeight.fromWeight(it) } ?: WidgetConstants.DEFAULT_TITLE_FONT_WEIGHT,
-            titleSource = widget?.titleSource ?: WidgetTextSource.SHORTCUT_NAME,
-            titleText = widget?.titleText ?: "",
-            subtitleSource = widget?.subtitleSource ?: WidgetTextSource.SHORTCUT_DESCRIPTION,
             subtitleText = widget?.subtitleText ?: "",
             subtitleSize = widget?.subtitleSize ?: WidgetConstants.DEFAULT_SUBTITLE_SIZE,
             subtitleColor = widget?.subtitleColor?.let { runCatching { Color.parseColor(it) }.getOrNull() } ?: WidgetConstants.DEFAULT_SUBTITLE_COLOR,
@@ -75,36 +70,19 @@ constructor(
         )
 
     fun onShortcutSelected(shortcutId: ShortcutId?) = runAction {
+        val shortcut = shortcuts.find { it.id == shortcutId }
         updateViewState {
-            copy(selectedShortcutId = shortcutId)
-        }
-    }
-
-    fun onLabelColorButtonClicked() = runAction {
-        updateViewState {
-            copy(colorDialogVisible = true, colorDialogTarget = ColorTarget.LABEL)
-        }
-    }
-
-    fun onShowLabelChanged(enabled: Boolean) = runAction {
-        updateViewState {
-            copy(showLabel = enabled)
+            copy(
+                selectedShortcutId = shortcutId,
+                titleText = if (titleText.isBlank()) shortcut?.name ?: "" else titleText,
+                subtitleText = if (subtitleText.isBlank()) shortcut?.description ?: "" else subtitleText,
+            )
         }
     }
 
     fun onShowIconChanged(enabled: Boolean) = runAction {
         updateViewState {
             copy(showIcon = enabled)
-        }
-    }
-
-    fun onLabelColorSelected(color: Int) = runAction {
-        updateViewState {
-            copy(
-                colorDialogVisible = false,
-                labelColor = color,
-                colorDialogTarget = ColorTarget.NONE,
-            )
         }
     }
 
@@ -159,21 +137,9 @@ constructor(
         }
     }
 
-    fun onTitleSourceChanged(source: WidgetTextSource) = runAction {
-        updateViewState {
-            copy(titleSource = source)
-        }
-    }
-
     fun onTitleTextChanged(text: String) = runAction {
         updateViewState {
             copy(titleText = text)
-        }
-    }
-
-    fun onSubtitleSourceChanged(source: WidgetTextSource) = runAction {
-        updateViewState {
-            copy(subtitleSource = source)
         }
     }
 
@@ -212,17 +178,17 @@ constructor(
         closeScreen(
             result = NavigationDestination.ShortcutWidget.Result(
                 shortcutId = shortcutId,
-                labelColor = viewState.labelColorFormatted,
-                showLabel = viewState.showLabel,
+                labelColor = viewState.titleColorFormatted,
+                showLabel = true,
                 showIcon = viewState.showIcon,
                 iconScale = viewState.iconScale,
                 background = viewState.background,
                 titleSize = viewState.titleSize,
                 titleColor = viewState.titleColorFormatted,
                 titleFontWeight = viewState.titleFontWeight.weight,
-                titleSource = viewState.titleSource,
+                titleSource = WidgetTextSource.CUSTOM,
                 titleText = viewState.titleText,
-                subtitleSource = viewState.subtitleSource,
+                subtitleSource = WidgetTextSource.CUSTOM,
                 subtitleText = viewState.subtitleText,
                 subtitleSize = viewState.subtitleSize,
                 subtitleColor = viewState.subtitleColorFormatted,
@@ -230,12 +196,6 @@ constructor(
                 padding = viewState.padding,
             ),
         )
-    }
-
-    fun onDialogDismissalRequested() = runAction {
-        updateViewState {
-            copy(colorDialogVisible = false, colorDialogTarget = ColorTarget.NONE)
-        }
     }
 
     fun onBackPressed() = runAction {

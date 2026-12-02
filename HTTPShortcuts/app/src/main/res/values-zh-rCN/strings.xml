@@ -1994,9 +1994,11 @@
     <!-- Label: shown above dropdown menu to select a variable for the Variable Widget -->
     <string name="label_variable_widget_select_variable">全局变量</string>
     <!-- Label: shown above dropdown menu to select a shortcut that should be run when a specific Variable Widget is clicked -->
-    <string name="label_variable_widget_select_shortcut">轻触小部件运行快捷方式</string>
+    <string name="label_variable_widget_select_shortcut">轻触小部件时运行快捷方式</string>
     <!-- Option in the "When clicked, run shortcut" dropdown: no shortcut is triggered on click -->
     <string name="label_variable_widget_no_trigger">不触发</string>
+    <!-- Label: shown above dropdown menu to select a shortcut that is run when the Button Widget is clicked -->
+    <string name="label_shortcut_widget_select_shortcut">轻触小部件时运行快捷方式</string>
     <!-- Label: Section title grouping the title and value settings for the Variable Widget -->
     <string name="label_widget_section_main_content">主要内容</string>
     <!-- Label: Section title for the subtitle / additional text settings of the Variable Widget -->
@@ -2034,7 +2036,7 @@
     <!-- Option in widget padding drop down: Loose -->
     <string name="label_widget_padding_loose">宽松</string>
     <!-- Label: Section title for the icon settings of the widget -->
-    <string name="label_widget_section_icon">图标</string>
+    <string name="label_widget_section_icon">图标设置</string>
     <!-- Label: Section title grouping legacy widget settings -->
     <string name="label_widget_section_legacy">旧版</string>
     <!-- Label: Section title for the subtitle settings of the widget -->
@@ -2103,8 +2105,8 @@
     <string name="message_delete_all">即将删除所有的快捷方式、变量等。此操作无法撤销。继续吗？</string>
     <!-- Toast message shown after the Restore process was successful and the user's shortcuts, variables etc. were restored -->
     <string name="message_data_restored">数据恢复成功。</string>
-    <!-- label, shown in variable widget editor, to allow the user to enter a title that will be shown on the widget variable -->
-    <string name="label_variable_widget_title">标题</string>
+    <!-- label, shown in variable & shortcut widget editors, for the widget title; shown only when non-empty -->
+    <string name="label_variable_widget_title">标题（留空则不显示）</string>
     <!-- Label: Text field for the variable widget description/subtitle, shown only when non-empty -->
     <string name="label_variable_widget_description">描述（留空则不显示）</string>
     <!-- Title of setting on troubleshooting screen, for enabling/disabling certain performance optimizations -->
