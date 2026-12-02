@@ -36,6 +36,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ch.rmy.android.http_shortcuts.R
@@ -115,8 +116,9 @@ fun <T> TopSelectionField(
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
+            offset = DpOffset(Spacing.MEDIUM, 0.dp),
             modifier = Modifier
-                .width(with(LocalDensity.current) { dropdownWidth.toDp() }),
+                .width(with(LocalDensity.current) { dropdownWidth.toDp() } - Spacing.MEDIUM * 2),
         ) {
             val sizeOfOneItem = 50.dp
             val windowInfo = LocalWindowInfo.current
