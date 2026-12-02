@@ -42,7 +42,6 @@ constructor(
             ?.let { widgetShortcut ->
                 shortcuts.find { it.id == widgetShortcut.shortcutId }?.id
             }
-            ?: shortcuts.firstOrNull()?.id
 
         return ShortcutWidgetSettingsViewState(
             showIcon = widget?.showIcon != false,

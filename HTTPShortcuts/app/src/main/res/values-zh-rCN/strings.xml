@@ -2019,6 +2019,8 @@
     <string name="label_widget_background_click_to_select">点击选择</string>
     <!-- Label: Title of the widget padding selector -->
     <string name="label_widget_padding">内边距</string>
+    <!-- Label: Placeholder option shown at the top of the variable/shortcut widget selection dropdown when nothing is selected -->
+    <string name="label_widget_please_select">请选择</string>
     <!-- Label: Background mode used by the (legacy) shortcut widget - none/transparent -->
     <string name="label_widget_background_none">无</string>
     <!-- Label: Background mode used by the (legacy) shortcut widget - solid color -->

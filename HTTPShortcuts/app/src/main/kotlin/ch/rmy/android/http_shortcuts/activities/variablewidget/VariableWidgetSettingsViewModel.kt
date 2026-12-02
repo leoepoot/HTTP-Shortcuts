@@ -46,7 +46,6 @@ constructor(
         val selectableVariables = constants.map { it.toSelectableVariable() }
         val selectedVariable = widget
             ?.let { constants.find { it.id == widget.variableId } }
-            ?: constants.firstOrNull()
 
         val selectableShortcuts = shortcutRepository.getShortcuts()
             .map { shortcut ->

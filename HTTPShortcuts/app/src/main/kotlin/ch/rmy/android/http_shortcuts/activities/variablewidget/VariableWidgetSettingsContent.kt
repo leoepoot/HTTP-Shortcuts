@@ -110,9 +110,7 @@ fun VariableWidgetSettingsContent(
             title = stringResource(R.string.label_variable_widget_select_variable),
             selectedKey = viewState.selectedVariable?.variableId,
             items = buildList {
-                if (viewState.selectableVariables.none { it.variableId == viewState.selectedVariable?.variableId }) {
-                    add(null to "---")
-                }
+                add(null to stringResource(R.string.label_widget_please_select))
                 viewState.selectableVariables.forEach { variable ->
                     add(variable.variableId to variable.variableKey)
                 }

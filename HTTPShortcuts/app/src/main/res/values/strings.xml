@@ -1306,6 +1306,8 @@
     <string name="label_widget_background_click_to_select">Tap to select</string>
     <!-- Label: Title of the widget padding selector -->
     <string name="label_widget_padding">Padding</string>
+    <!-- Label: Placeholder option shown at the top of the variable/shortcut widget selection dropdown when nothing is selected -->
+    <string name="label_widget_please_select">Please select</string>
     <!-- Label: Selector for the data source of the widget title -->
     <string name="label_widget_title_source">Title Source</string>
     <!-- Label: Selector for the data source of the widget subtitle -->

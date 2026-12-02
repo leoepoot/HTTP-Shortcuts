@@ -105,7 +105,12 @@ fun ShortcutWidgetSettingsContent(
         TopSelectionField(
             title = stringResource(R.string.label_shortcut_widget_select_shortcut),
             selectedKey = viewState.selectedShortcutId,
-            items = viewState.selectableShortcuts.map { it.shortcutId to it.name },
+            items = buildList {
+                add(null to stringResource(R.string.label_widget_please_select))
+                viewState.selectableShortcuts.forEach { shortcut ->
+                    add(shortcut.shortcutId to shortcut.name)
+                }
+            },
             onItemSelected = onShortcutSelected,
         )
 
