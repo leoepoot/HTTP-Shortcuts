@@ -34,6 +34,7 @@ import ch.rmy.android.http_shortcuts.components.Spacing
 fun RemoteEditContent(
     viewState: RemoteEditViewState,
     onPasswordChanged: (String) -> Unit,
+    onDeviceIdChanged: (String) -> Unit,
     onUploadButtonClicked: () -> Unit,
     onDownloadButtonClicked: () -> Unit,
 ) {
@@ -43,7 +44,7 @@ fun RemoteEditContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(Spacing.SMALL),
     ) {
-        DeviceId(viewState.deviceId)
+        DeviceId(viewState.deviceId, onDeviceIdChanged)
         Password(viewState.password, onPasswordChanged)
         UploadButton(
             enabled = viewState.canUpload,
@@ -58,7 +59,7 @@ fun RemoteEditContent(
 }
 
 @Composable
-private fun DeviceId(deviceId: String) {
+private fun DeviceId(deviceId: String, onValueChange: (String) -> Unit) {
     TextField(
         modifier = Modifier
             .fillMaxWidth(),
@@ -66,14 +67,16 @@ private fun DeviceId(deviceId: String) {
             Text(stringResource(R.string.label_remote_edit_device_id))
         },
         value = deviceId,
-        onValueChange = {},
+        onValueChange = onValueChange,
+        supportingText = {
+            Text(stringResource(R.string.label_remote_edit_device_id_hint))
+        },
         textStyle = TextStyle(
             fontSize = FontSize.HUGE,
             textAlign = TextAlign.Center,
             fontFamily = FontFamily.Monospace,
         ),
         singleLine = true,
-        readOnly = true,
     )
 }
 

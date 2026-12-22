@@ -31,6 +31,7 @@ fun RemoteEditScreen() {
         RemoteEditContent(
             viewState,
             onPasswordChanged = viewModel::onPasswordChanged,
+            onDeviceIdChanged = viewModel::onDeviceIdChanged,
             onUploadButtonClicked = viewModel::onUploadButtonClicked,
             onDownloadButtonClicked = viewModel::onDownloadButtonClicked,
         )

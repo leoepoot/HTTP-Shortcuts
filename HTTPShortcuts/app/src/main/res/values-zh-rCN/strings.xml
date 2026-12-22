@@ -1333,6 +1333,8 @@
     <string name="button_remote_edit_download">提交更改</string>
     <!-- Label: Shown above a textfield with the device's ID, used to log in to edit server when editing shortcuts on a computer -->
     <string name="label_remote_edit_device_id">设备 ID</string>
+    <!-- Hint shown below the device ID textfield to indicate that the value can be customized by the user -->
+    <string name="label_remote_edit_device_id_hint">点击可自定义</string>
     <!-- Label: Shown above a textfield for entering a password, used to log in to edit server when editing shortcuts on a computer -->
     <string name="label_remote_edit_password">密码</string>
     <!-- Status message shown while shortcuts & variables are being pushed to the remote server, shown on progress dialog -->

@@ -58,8 +58,18 @@ constructor(
     private val humanReadableEditorAddress: String
         get() = getRemoteBaseUrl().toString().replace("https://", "")
 
-    private val deviceId: String
+    private var deviceId: String
         get() = deviceLocalPreferences.deviceId
+        set(value) {
+            if (value.isNotEmpty()) {
+                deviceLocalPreferences.deviceId = value
+            }
+            viewModelScope.launch {
+                updateViewState {
+                    copy(deviceId = value)
+                }
+            }
+        }
 
     private var password: String
         get() = userPreferences.remoteEditPassword ?: ""
@@ -104,6 +114,10 @@ constructor(
 
     fun onPasswordChanged(password: String) = runAction {
         this@RemoteEditViewModel.password = password.take(100)
+    }
+
+    fun onDeviceIdChanged(deviceId: String) = runAction {
+        this@RemoteEditViewModel.deviceId = deviceId.take(100)
     }
 
     fun onUploadButtonClicked() = runAction {

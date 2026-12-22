@@ -16,7 +16,7 @@ class DeviceLocalPreferences
 constructor(
     context: Context,
 ) : PreferencesStore(context) {
-    val deviceId: String
+    var deviceId: String
         get() = getString(KEY_DEVICE_ID)
             ?: run {
                 generateDeviceId()
@@ -24,6 +24,11 @@ constructor(
                         putString(KEY_DEVICE_ID, it)
                     }
             }
+        set(value) {
+            if (value.isNotEmpty()) {
+                putString(KEY_DEVICE_ID, value)
+            }
+        }
 
     var firstSeenVersionCode: Long?
         get() = getLong(KEY_FIRST_SEEN_VERSION_CODE)
