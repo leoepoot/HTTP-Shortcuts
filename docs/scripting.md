@@ -364,6 +364,55 @@ dir.moveToDir('someFile.txt', 'archive'); // 移动到 archive 目录
 dir.moveToDir('sub/file.txt', ''); // 移动到挂载目录根目录
 ```
 
+<a id="zip-unzip"></a>
+#### zip 与 unzip
+
+将文件或目录压缩为 zip 归档，或将 zip 归档解压到目录。两个函数都挂载在 `getDirectory()` 返回的对象上。
+
+##### zip
+
+`zip(sourcePath, zipPath, options?)` 将 `sourcePath` 指向的文件或目录（递归包含其中所有内容）压缩为 `zipPath` 处的 zip 归档。如果归档已存在，将被覆盖。返回一个对象，包含以下字段：
+
+|字段|描述|类型|
+|---|---|---|
+|`files`|写入归档的文件数量|number|
+|`size`|生成的 zip 文件大小（字节）|number|
+|`zipPath`|生成的 zip 文件路径（相对于挂载目录）|string|
+|`conflicts`|压缩时发生重名冲突的条目名称列表|string[]|
+
+```js
+const dir = getDirectory('myMountedDirectory');
+const result = dir.zip('someDir', 'archive.zip', { password: 'secret', flatten: false, conflict: 'rename' });
+console.log(result.files + ' files compressed');
+```
+
+##### unzip
+
+`unzip(zipPath, destDirPath?, options?)` 将 `zipPath` 处的 zip 归档解压到 `destDirPath` 目录。`destDirPath` 可省略或传空字符串，表示解压到挂载目录根目录；目标目录不存在时会自动创建。返回一个对象，包含以下字段：
+
+|字段|描述|类型|
+|---|---|---|
+|`extracted`|实际写入的文件路径列表（相对于挂载目录）|string[]|
+|`conflicts`|发生重名冲突的条目详情列表，每项含 `original`（原目标路径）、`written`（实际写入路径）、`action`（`overwrite` 或 `rename`）|object[]|
+
+```js
+const dir = getDirectory('myMountedDirectory');
+const result = dir.unzip('archive.zip', 'out', { password: 'secret', flatten: false, conflict: 'overwrite' });
+console.log(result.extracted.length + ' files extracted');
+```
+
+##### 通用选项
+
+两个函数的第三个参数 `options` 均为可选对象，支持以下字段：
+
+|字段|描述|默认值|
+|---|---|---|
+|`password`|压缩时的加密密码 / 解压时的解密密码，留空字符串或省略表示不加密|不加密|
+|`flatten`|设为 `true` 时忽略目录结构，所有文件平铺到同一层级（压缩时按文件名取条目名，解压时只取文件名）|`false`|
+|`conflict`|重名冲突处理方式：`overwrite` 覆盖已有文件；`rename` 自动重命名（如 `file_1.txt`）；`error` 遇到冲突即抛出异常并终止，已写入的文件会保留|`overwrite`|
+
+> 安全说明：解压时会自动跳过包含 `..`、`.`、绝对路径或盘符的条目，防止目录穿越（Zip Slip）；压缩时设置密码将使用 AES-256 加密归档。
+
 #### 综合示例
 
 批量整理文件，将大于 1MB 的日志文件移动到归档目录：
@@ -394,7 +443,7 @@ const dir = getDirectory();
 const fileContent = dir.readFile(selectedFiles[0].id);
 ```
 
-> 已选文件是只读的。在这种模式下，只有 `readFile()`、`exists()`、`isDir()`、`isFile()`、`fileSize()` 和 `mtime()` 可以使用。`writeFile()`、`appendFile()`、`listFiles()`、`delete()`、`mkdir()`、`rename()`、`copyToDir()` 和 `moveToDir()` 都会抛出异常。
+> 已选文件是只读的。在这种模式下，只有 `readFile()`、`exists()`、`isDir()`、`isFile()`、`fileSize()` 和 `mtime()` 可以使用。`writeFile()`、`appendFile()`、`listFiles()`、`delete()`、`mkdir()`、`rename()`、`copyToDir()`、`moveToDir()`、`zip()` 和 `unzip()` 都会抛出异常。
 
 <a id="user-interaction"></a>
 ## 用户交互

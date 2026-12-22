@@ -165,6 +165,24 @@ constructor(
                     }
                 }
                 item(
+                    R.string.dialog_code_snippet_zip,
+                    docRef = "zip-unzip",
+                    keywords = setOf("files", "zip", "compress", "archive"),
+                ) {
+                    pickWorkingDirectory { directoryName ->
+                        insertText("getDirectory(\"${escape(directoryName)}\").zip(\"", "\", \"archive.zip\", { password: \"\", flatten: false, conflict: \"overwrite\" });\n")
+                    }
+                }
+                item(
+                    R.string.dialog_code_snippet_unzip,
+                    docRef = "zip-unzip",
+                    keywords = setOf("files", "zip", "unzip", "extract", "decompress"),
+                ) {
+                    pickWorkingDirectory { directoryName ->
+                        insertText("getDirectory(\"${escape(directoryName)}\").unzip(\"", "\", \"\", { password: \"\", flatten: false, conflict: \"overwrite\" });\n")
+                    }
+                }
+                item(
                     R.string.dialog_code_snippet_get_file_name,
                     docRef = "files",
                     keywords = setOf("files", "selected", "name"),

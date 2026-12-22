@@ -17,6 +17,12 @@ import java.nio.charset.Charset
 import java.nio.charset.IllegalCharsetNameException
 import java.nio.charset.UnsupportedCharsetException
 import javax.inject.Inject
+import net.lingala.zip4j.io.inputstream.ZipInputStream
+import net.lingala.zip4j.io.outputstream.ZipOutputStream
+import net.lingala.zip4j.model.ZipParameters
+import net.lingala.zip4j.model.enums.AesKeyStrength
+import net.lingala.zip4j.model.enums.CompressionMethod
+import net.lingala.zip4j.model.enums.EncryptionMethod
 
 class GetDirectoryAction
 @Inject
@@ -336,6 +342,35 @@ constructor(
                 srcFile.delete()
                 Unit
             }
+            function("zip") { args ->
+                logInfo("directory.zip() called")
+                val sourcePath = args.getString(0)
+                    ?: executionContext.throwException(
+                        ActionException {
+                            "No source path parameter provided to 'zip'"
+                        },
+                    )
+                val zipPath = args.getString(1)
+                    ?: executionContext.throwException(
+                        ActionException {
+                            "No zip path parameter provided to 'zip'"
+                        },
+                    )
+                val options = args.getObject(2)
+                zip(executionContext, directoryHandle, sourcePath, zipPath, options)
+            }
+            function("unzip") { args ->
+                logInfo("directory.unzip() called")
+                val zipPath = args.getString(0)
+                    ?: executionContext.throwException(
+                        ActionException {
+                            "No zip path parameter provided to 'unzip'"
+                        },
+                    )
+                val destDirPath = args.getString(1) ?: ""
+                val options = args.getObject(2)
+                unzip(executionContext, directoryHandle, zipPath, destDirPath, options)
+            }
         }
     }
 
@@ -426,6 +461,290 @@ constructor(
             override fun isReadOnly(): Boolean = true
         }
 
+    private fun zip(
+        executionContext: ExecutionContext,
+        directoryHandle: DirectoryHandle,
+        sourcePath: String,
+        zipPath: String,
+        options: Map<String, Any?>?,
+    ): JsObject {
+        val password = options?.get("password")?.toString()?.takeIf { it.isNotEmpty() }
+        val flatten = options?.get("flatten")?.toString()?.toBoolean() == true
+        val conflict = readConflictOption(options, executionContext)
+
+        val sourceFile = directoryHandle.findFile(sourcePath)
+            ?: executionContext.throwException(
+                ActionException {
+                    "File or directory \"$sourcePath\" not found"
+                },
+            )
+
+        val zipUri = directoryHandle.getFileUriForWriting(zipPath)
+        val usedEntryNames = mutableSetOf<String>()
+        val conflicts = mutableListOf<String>()
+        var fileCount = 0
+
+        val zipParameters = ZipParameters().apply {
+            compressionMethod = CompressionMethod.DEFLATE
+            if (password != null) {
+                isEncryptFiles = true
+                encryptionMethod = EncryptionMethod.AES
+                aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
+            }
+        }
+
+        ZipOutputStream(
+            context.contentResolver.openOutputStream(zipUri, "wt")!!,
+            password?.toCharArray(),
+        ).use { out ->
+            fun addFile(file: DocumentFile, entryName: String) {
+                val name = file.name ?: return
+                val finalName = resolveEntryName(
+                    baseName = if (flatten) name else entryName,
+                    conflict = conflict,
+                    usedNames = usedEntryNames,
+                    conflicts = conflicts,
+                    executionContext = executionContext,
+                )
+                zipParameters.fileNameInZip = finalName
+                out.putNextEntry(zipParameters)
+                context.contentResolver.openInputStream(file.uri)!!
+                    .use { input ->
+                        input.copyTo(out)
+                    }
+                out.closeEntry()
+                fileCount++
+            }
+
+            fun addDirectory(dir: DocumentFile, prefix: String) {
+                for (child in dir.listFiles()) {
+                    val childName = child.name ?: continue
+                    val childPath = if (prefix.isEmpty()) childName else "$prefix/$childName"
+                    if (child.isDirectory) {
+                        addDirectory(child, childPath)
+                    } else {
+                        addFile(child, childPath)
+                    }
+                }
+            }
+
+            if (sourceFile.isDirectory) {
+                addDirectory(sourceFile, "")
+            } else {
+                addFile(sourceFile, sourceFile.name ?: "")
+            }
+        }
+
+        val size = directoryHandle.findFile(zipPath)?.length() ?: 0L
+        return executionContext.scriptingEngine.buildJsObject {
+            property("files", fileCount)
+            property("size", size)
+            property("zipPath", zipPath)
+            stringListProperty("conflicts", conflicts)
+        }
+    }
+
+    private fun unzip(
+        executionContext: ExecutionContext,
+        directoryHandle: DirectoryHandle,
+        zipPath: String,
+        destDirPath: String,
+        options: Map<String, Any?>?,
+    ): JsObject {
+        val password = options?.get("password")?.toString()?.takeIf { it.isNotEmpty() }
+        val flatten = options?.get("flatten")?.toString()?.toBoolean() == true
+        val conflict = readConflictOption(options, executionContext)
+
+        val zipFile = directoryHandle.findFile(zipPath)
+            ?: executionContext.throwException(
+                ActionException {
+                    "Zip file \"$zipPath\" not found"
+                },
+            )
+
+        val destDir = if (destDirPath.isEmpty()) {
+            directoryHandle.getRootDirectory()
+        } else {
+            directoryHandle.findOrCreateDirectory(destDirPath)
+        }
+        if (destDir == null || !destDir.isDirectory) {
+            executionContext.throwException(
+                ActionException {
+                    "Destination directory \"$destDirPath\" not found"
+                },
+            )
+        }
+
+        val writtenPaths = mutableSetOf<String>()
+        val extracted = mutableListOf<String>()
+        val conflicts = mutableListOf<JsObject>()
+
+        ZipInputStream(
+            context.contentResolver.openInputStream(zipFile.uri)!!,
+            password?.toCharArray(),
+        ).use { stream ->
+            while (true) {
+                val entry = stream.getNextEntry(null, true) ?: break
+                val entryName = entry.fileName?.takeIf { it.isNotEmpty() } ?: continue
+                val relative = sanitizeEntryPath(entryName)
+                if (relative == null) {
+                    logInfo("Skipping unsafe zip entry: $entryName")
+                    continue
+                }
+                val isDirectoryEntry = entry.isDirectory || relative.endsWith("/")
+                val cleanRelative = relative.trimEnd('/')
+                if (cleanRelative.isEmpty()) {
+                    continue
+                }
+                if (flatten && isDirectoryEntry) {
+                    continue
+                }
+                val targetRelative = if (flatten) {
+                    cleanRelative.substringAfterLast('/')
+                } else {
+                    cleanRelative
+                }
+                if (isDirectoryEntry) {
+                    val fullDirPath = if (destDirPath.isEmpty()) targetRelative else "$destDirPath/$targetRelative"
+                    directoryHandle.findOrCreateDirectory(fullDirPath)
+                    continue
+                }
+
+                val (finalRelative, action) = resolveUnzipConflict(
+                    targetRelative = targetRelative,
+                    destDirPath = destDirPath,
+                    conflict = conflict,
+                    writtenPaths = writtenPaths,
+                    directoryHandle = directoryHandle,
+                    executionContext = executionContext,
+                )
+                if (action != null) {
+                    conflicts.add(
+                        executionContext.scriptingEngine.buildJsObject {
+                            property("original", targetRelative)
+                            property("written", finalRelative)
+                            property("action", action)
+                        },
+                    )
+                }
+                val fullDestPath = if (destDirPath.isEmpty()) finalRelative else "$destDirPath/$finalRelative"
+                val destUri = directoryHandle.getFileUriForWriting(fullDestPath)
+                context.contentResolver.openOutputStream(destUri, "wt")!!
+                    .use { output ->
+                        stream.copyTo(output)
+                    }
+                writtenPaths.add(finalRelative)
+                extracted.add(fullDestPath)
+            }
+        }
+
+        return executionContext.scriptingEngine.buildJsObject {
+            stringListProperty("extracted", extracted)
+            objectListProperty("conflicts", conflicts)
+        }
+    }
+
+    private fun readConflictOption(options: Map<String, Any?>?, executionContext: ExecutionContext): String {
+        val value = options?.get("conflict")?.toString() ?: return CONFLICT_OVERWRITE
+        if (value != CONFLICT_OVERWRITE && value != CONFLICT_RENAME && value != CONFLICT_ERROR) {
+            executionContext.throwException(
+                ActionException {
+                    "Invalid conflict option \"$value\" (expected overwrite, rename or error)"
+                },
+            )
+        }
+        return value
+    }
+
+    private fun resolveEntryName(
+        baseName: String,
+        conflict: String,
+        usedNames: MutableSet<String>,
+        conflicts: MutableList<String>,
+        executionContext: ExecutionContext,
+    ): String {
+        if (baseName !in usedNames) {
+            usedNames.add(baseName)
+            return baseName
+        }
+        conflicts.add(baseName)
+        return when (conflict) {
+            CONFLICT_RENAME -> {
+                var candidate = baseName
+                var n = 1
+                while (candidate in usedNames) {
+                    candidate = appendSuffix(baseName, n)
+                    n++
+                }
+                usedNames.add(candidate)
+                candidate
+            }
+            CONFLICT_ERROR -> executionContext.throwException(
+                ActionException {
+                    "Duplicate file name \"$baseName\" while creating zip"
+                },
+            )
+            else -> baseName
+        }
+    }
+
+    private fun resolveUnzipConflict(
+        targetRelative: String,
+        destDirPath: String,
+        conflict: String,
+        writtenPaths: MutableSet<String>,
+        directoryHandle: DirectoryHandle,
+        executionContext: ExecutionContext,
+    ): Pair<String, String?> {
+        fun isTaken(relative: String): Boolean {
+            if (relative in writtenPaths) {
+                return true
+            }
+            val fullPath = if (destDirPath.isEmpty()) relative else "$destDirPath/$relative"
+            return directoryHandle.findFile(fullPath) != null
+        }
+        if (!isTaken(targetRelative)) {
+            return targetRelative to null
+        }
+        return when (conflict) {
+            CONFLICT_RENAME -> {
+                var candidate = targetRelative
+                var n = 1
+                while (isTaken(candidate)) {
+                    candidate = appendSuffix(targetRelative, n)
+                    n++
+                }
+                candidate to CONFLICT_RENAME
+            }
+            CONFLICT_ERROR -> executionContext.throwException(
+                ActionException {
+                    "File \"$targetRelative\" already exists in destination directory"
+                },
+            )
+            else -> targetRelative to CONFLICT_OVERWRITE
+        }
+    }
+
+    private fun appendSuffix(name: String, n: Int): String {
+        val dotIndex = name.lastIndexOf('.')
+        return if (dotIndex > 0) {
+            "${name.substring(0, dotIndex)}_$n${name.substring(dotIndex)}"
+        } else {
+            "${name}_$n"
+        }
+    }
+
+    private fun sanitizeEntryPath(fileName: String): String? {
+        val normalized = fileName.replace('\\', '/')
+        if (normalized.startsWith("/") || Regex("^[A-Za-z]:/").containsMatchIn(normalized)) {
+            return null
+        }
+        if (normalized.split('/').any { it == "." || it == ".." }) {
+            return null
+        }
+        return normalized
+    }
+
     private fun DocumentFile.findFileFromPath(filePath: String): DocumentFile? {
         var fileHandle: DocumentFile = this
         filePath.split('/').forEach { fileName ->
@@ -497,5 +816,8 @@ constructor(
 
     companion object {
         private const val TEMPORARY_DIRECTORY_ID = ""
+        private const val CONFLICT_OVERWRITE = "overwrite"
+        private const val CONFLICT_RENAME = "rename"
+        private const val CONFLICT_ERROR = "error"
     }
 }
