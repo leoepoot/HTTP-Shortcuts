@@ -10,4 +10,6 @@ sealed class RemoteEditDialogState {
     data class EditServerUrl(
         val currentServerAddress: String,
     ) : RemoteEditDialogState()
+
+    object SelectServer : RemoteEditDialogState()
 }

@@ -1342,6 +1342,8 @@
     <string name="remote_edit_discovered">已发现：%s</string>
     <string name="remote_edit_discovery_failed">未在局域网中发现编辑器，请手动输入地址</string>
     <string name="remote_edit_hint">推送到服务器后在浏览器中编辑，完成后拉取更改</string>
+    <string name="title_select_editor">选择编辑器</string>
+    <string name="accessibility_remote_edit_discovery">重新发现局域网中的编辑器</string>
     <!-- Status message shown while shortcuts & variables are being pushed to the remote server, shown on progress dialog -->
     <string name="remote_edit_upload_in_progress">正在推送到服务器</string>
     <!-- Status message shown while changes to shortcuts & variables are being pulled down from the remote server, shown on progress dialog -->

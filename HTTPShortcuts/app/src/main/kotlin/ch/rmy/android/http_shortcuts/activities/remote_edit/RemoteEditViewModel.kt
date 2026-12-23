@@ -85,7 +85,7 @@ constructor(
         serverUrl.toUri()
 
     override suspend fun initialize(data: Unit): RemoteEditViewState {
-        startDiscovery()
+        startDiscovery(pickThreshold = 2)
         return RemoteEditViewState(
             deviceId = deviceId,
             password = password,
@@ -94,8 +94,11 @@ constructor(
         )
     }
 
-    private fun startDiscovery() {
+    private fun startDiscovery(pickThreshold: Int) {
         viewModelScope.launch {
+            updateViewState {
+                copy(discoveryState = DiscoveryState.Discovering)
+            }
             try {
                 val editors = RemoteEditDiscovery.discover()
                 if (editors.isNotEmpty()) {
@@ -104,7 +107,13 @@ constructor(
                     updateViewState {
                         copy(
                             serverUrl = selected.baseUrl,
+                            discoveredInstances = editors,
                             discoveryState = DiscoveryState.Success(selected.name),
+                            dialogState = if (editors.size >= pickThreshold) {
+                                RemoteEditDialogState.SelectServer
+                            } else {
+                                dialogState
+                            },
                         )
                     }
                 } else {
@@ -120,6 +129,21 @@ constructor(
                     copy(discoveryState = DiscoveryState.Failed)
                 }
             }
+        }
+    }
+
+    fun onSelectServerClicked() = runAction {
+        startDiscovery(pickThreshold = 1)
+    }
+
+    fun onServerSelected(instance: DiscoveredEditor) = runAction {
+        userPreferences.remoteEditServerUrl = instance.baseUrl
+        updateViewState {
+            copy(
+                serverUrl = instance.baseUrl,
+                discoveryState = DiscoveryState.Success(instance.name),
+                dialogState = null,
+            )
         }
     }
 

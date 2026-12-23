@@ -8,11 +8,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -27,6 +30,7 @@ fun RemoteEditContent(
     onPasswordChanged: (String) -> Unit,
     onDeviceIdChanged: (String) -> Unit,
     onServerUrlChanged: (String) -> Unit,
+    onSelectServerClicked: () -> Unit,
     onUploadButtonClicked: () -> Unit,
     onDownloadButtonClicked: () -> Unit,
 ) {
@@ -38,7 +42,7 @@ fun RemoteEditContent(
     ) {
         DeviceId(viewState.deviceId, onDeviceIdChanged)
         Password(viewState.password, onPasswordChanged)
-        ServerUrl(viewState.serverUrl, onServerUrlChanged)
+        ServerUrl(viewState.serverUrl, onServerUrlChanged, onSelectServerClicked)
         DiscoveryStatus(viewState.discoveryState)
         Hint()
         UploadButton(
@@ -84,7 +88,7 @@ private fun Password(password: String, onPasswordChanged: (String) -> Unit) {
 }
 
 @Composable
-private fun ServerUrl(serverUrl: String, onValueChange: (String) -> Unit) {
+private fun ServerUrl(serverUrl: String, onValueChange: (String) -> Unit, onSelectServerClicked: () -> Unit) {
     TextField(
         modifier = Modifier.fillMaxWidth(),
         label = {
@@ -94,6 +98,14 @@ private fun ServerUrl(serverUrl: String, onValueChange: (String) -> Unit) {
         onValueChange = onValueChange,
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+        trailingIcon = {
+            IconButton(onClick = onSelectServerClicked) {
+                Icon(
+                    painter = painterResource(R.drawable.outline_refresh_24),
+                    contentDescription = stringResource(R.string.accessibility_remote_edit_discovery),
+                )
+            }
+        },
     )
 }
 

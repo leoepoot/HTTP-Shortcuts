@@ -24,14 +24,17 @@ fun RemoteEditScreen() {
             onPasswordChanged = viewModel::onPasswordChanged,
             onDeviceIdChanged = viewModel::onDeviceIdChanged,
             onServerUrlChanged = viewModel::onServerUrlChanged,
+            onSelectServerClicked = viewModel::onSelectServerClicked,
             onUploadButtonClicked = viewModel::onUploadButtonClicked,
             onDownloadButtonClicked = viewModel::onDownloadButtonClicked,
         )
     }
 
     RemoteEditDialog(
-        state?.dialogState,
+        dialogState = state?.dialogState,
+        instances = state?.discoveredInstances ?: emptyList(),
         onDismissRequest = viewModel::onDialogDismissalRequested,
         onServerUrlChange = viewModel::onServerUrlChange,
+        onServerSelected = viewModel::onServerSelected,
     )
 }

@@ -1479,6 +1479,10 @@
     <string name="remote_edit_discovery_failed">No editor found on local network. Enter the address manually.</string>
     <!-- Short hint describing the remote edit workflow -->
     <string name="remote_edit_hint">Push to server, edit in your browser, then pull the changes back.</string>
+    <!-- Title of the dialog for selecting a discovered editor instance on the local network -->
+    <string name="title_select_editor">Select Editor</string>
+    <!-- Content description for the button that re-discovers editors on the local network -->
+    <string name="accessibility_remote_edit_discovery">Discover editors on local network</string>
     <!-- Status message shown while shortcuts & variables are being pushed to the remote server, shown on progress dialog -->
     <string name="remote_edit_upload_in_progress">Pushing to Server…</string>
     <!-- Status message shown while changes to shortcuts & variables are being pulled down from the remote server, shown on progress dialog -->
