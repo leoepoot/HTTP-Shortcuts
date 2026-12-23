@@ -63,6 +63,7 @@ private fun SelectServerDialog(
 ) {
     SelectDialog(
         title = stringResource(R.string.title_select_editor),
+        scrolling = false,
         onDismissRequest = onDismissRequest,
     ) { horizontalPadding ->
         LazyColumn(
