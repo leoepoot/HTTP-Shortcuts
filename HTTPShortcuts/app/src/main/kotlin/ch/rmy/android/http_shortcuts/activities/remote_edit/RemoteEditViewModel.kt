@@ -172,6 +172,8 @@ constructor(
                 showSnackbar(R.string.message_remote_edit_upload_successful)
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: RemoteEditException) {
+                showErrorDialog(e.error)
             } catch (e: Exception) {
                 logException(e)
                 showErrorDialog(StringResLocalizable(R.string.error_remote_edit_upload))
@@ -201,6 +203,8 @@ constructor(
                 throw e
             } catch (e: ImportException) {
                 showErrorDialog(Localizable.create { it.getString(R.string.error_remote_edit_download) + " " + e.message })
+            } catch (e: RemoteEditException) {
+                showErrorDialog(e.error)
             } catch (e: Exception) {
                 logException(e)
                 showErrorDialog(StringResLocalizable(R.string.error_remote_edit_download))

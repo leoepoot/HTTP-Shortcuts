@@ -1460,9 +1460,9 @@
     <!-- Instruction step for editing shortcuts remotely from a computer: log in from computer. click the pull button -->
     <string name="instructions_remote_edit_step_4">Once you are done editing and have saved your changes click the <pre>\”Pull Changes\”</pre> button below to download your changes back into the app.</string>
     <!-- Button label: Shown in "Edit on Computer" feature, allows to push all shortcuts and variables to the editing server -->
-    <string name="button_remote_edit_upload">Push to Server</string>
+    <string name="button_remote_edit_upload">Push</string>
     <!-- Button label: Shown in "Edit on Computer" feature, allows to pull all changes to shortcuts and variables from the editing server -->
-    <string name="button_remote_edit_download">Pull Changes</string>
+    <string name="button_remote_edit_download">Pull</string>
     <!-- Label: Shown above a textfield with the device's ID, used to log in to edit server when editing shortcuts on a computer -->
     <string name="label_remote_edit_device_id">Device ID</string>
     <!-- Hint shown below the device ID textfield to indicate that the value can be customized by the user -->
@@ -1491,6 +1491,18 @@
     <string name="error_remote_edit_upload">Failed to push to server. Please try again later.</string>
     <!-- Error message: shown in dialog when pulling changes to shortcuts from the editing server failed -->
     <string name="error_remote_edit_download">Failed to pull changes from server. Please check your network connection and make sure you did not change the password.</string>
+    <!-- Error message: shown when the remote editing server cannot be reached (network error) -->
+    <string name="error_remote_edit_connection">Could not connect to the server. Please check your network connection and server address.</string>
+    <!-- Error message: shown when authentication with the remote editing server failed (wrong device ID or password). %1$d is the HTTP status code -->
+    <string name="error_remote_edit_unauthorized">Authentication failed (HTTP %1$d). Please check your device ID and password.</string>
+    <!-- Error message: shown when the remote editing server refuses access. %1$d is the HTTP status code -->
+    <string name="error_remote_edit_forbidden">Access denied (HTTP %1$d).</string>
+    <!-- Error message: shown when no data for this device exists on the remote editing server. %1$d is the HTTP status code -->
+    <string name="error_remote_edit_not_found">No data found for this device on the server (HTTP %1$d).</string>
+    <!-- Error message: shown when the remote editing server returns a 5xx error. %1$d is the HTTP status code -->
+    <string name="error_remote_edit_server_error">Server error (HTTP %1$d). Please try again later.</string>
+    <!-- Error message: shown when the remote editing server returns any other non-2xx HTTP status. %1$d is the HTTP status code -->
+    <string name="error_remote_edit_http_error">Request failed (HTTP %1$d).</string>
     <!-- Option for dropdown menu in remote editor, allows to change the remote editing server -->
     <string name="button_change_remote_server">Change server address</string>
     <!-- Dialog title: allows to change the remote editing server -->

@@ -14,14 +14,11 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import ch.rmy.android.http_shortcuts.R
-import ch.rmy.android.http_shortcuts.components.FontSize
 import ch.rmy.android.http_shortcuts.components.Spacing
 
 @Composable
@@ -67,11 +64,6 @@ private fun DeviceId(deviceId: String, onValueChange: (String) -> Unit) {
         supportingText = {
             Text(stringResource(R.string.label_remote_edit_device_id_hint))
         },
-        textStyle = TextStyle(
-            fontSize = FontSize.HUGE,
-            fontFamily = FontFamily.Monospace,
-            textAlign = TextAlign.Start,
-        ),
         singleLine = true,
     )
 }
@@ -85,11 +77,6 @@ private fun Password(password: String, onPasswordChanged: (String) -> Unit) {
         },
         value = password,
         onValueChange = onPasswordChanged,
-        textStyle = TextStyle(
-            fontSize = FontSize.HUGE,
-            fontFamily = FontFamily.Monospace,
-            textAlign = TextAlign.Start,
-        ),
         singleLine = true,
         visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -105,11 +92,6 @@ private fun ServerUrl(serverUrl: String, onValueChange: (String) -> Unit) {
         },
         value = serverUrl,
         onValueChange = onValueChange,
-        textStyle = TextStyle(
-            fontSize = FontSize.HUGE,
-            fontFamily = FontFamily.Monospace,
-            textAlign = TextAlign.Start,
-        ),
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
     )

@@ -1328,9 +1328,9 @@
     <!-- Instruction step for editing shortcuts remotely from a computer: log in from computer. click the pull button -->
     <string name="instructions_remote_edit_step_4">一旦你完成编辑并已经保存了你的更改，请点击下方的&lt;pre&gt;\"提交更改\"&lt;/pre&gt;按钮来把你所做的更改下载回应用程序。</string>
     <!-- Button label: Shown in "Edit on Computer" feature, allows to push all shortcuts and variables to the editing server -->
-    <string name="button_remote_edit_upload">推送到服务器</string>
+    <string name="button_remote_edit_upload">推送</string>
     <!-- Button label: Shown in "Edit on Computer" feature, allows to pull all changes to shortcuts and variables from the editing server -->
-    <string name="button_remote_edit_download">提交更改</string>
+    <string name="button_remote_edit_download">拉取</string>
     <!-- Label: Shown above a textfield with the device's ID, used to log in to edit server when editing shortcuts on a computer -->
     <string name="label_remote_edit_device_id">设备 ID</string>
     <!-- Hint shown below the device ID textfield to indicate that the value can be customized by the user -->
@@ -1354,6 +1354,18 @@
     <string name="error_remote_edit_upload">未能成功推送到服务器。请稍候再试。</string>
     <!-- Error message: shown in dialog when pulling changes to shortcuts from the editing server failed -->
     <string name="error_remote_edit_download">从服务器拉取更改失败。请检查你的网络连接并确保你没有更改密码。</string>
+    <!-- Error message: shown when the remote editing server cannot be reached (network error) -->
+    <string name="error_remote_edit_connection">无法连接到服务器，请检查网络连接和服务器地址。</string>
+    <!-- Error message: shown when authentication with the remote editing server failed (wrong device ID or password). %1$d is the HTTP status code -->
+    <string name="error_remote_edit_unauthorized">认证失败（HTTP %1$d），请检查设备 ID 和密码。</string>
+    <!-- Error message: shown when the remote editing server refuses access. %1$d is the HTTP status code -->
+    <string name="error_remote_edit_forbidden">无访问权限（HTTP %1$d）。</string>
+    <!-- Error message: shown when no data for this device exists on the remote editing server. %1$d is the HTTP status code -->
+    <string name="error_remote_edit_not_found">服务器上未找到该设备的数据（HTTP %1$d）。</string>
+    <!-- Error message: shown when the remote editing server returns a 5xx error. %1$d is the HTTP status code -->
+    <string name="error_remote_edit_server_error">服务器错误（HTTP %1$d），请稍后重试。</string>
+    <!-- Error message: shown when the remote editing server returns any other non-2xx HTTP status. %1$d is the HTTP status code -->
+    <string name="error_remote_edit_http_error">请求失败（HTTP %1$d）。</string>
     <!-- Option for dropdown menu in remote editor, allows to change the remote editing server -->
     <string name="button_change_remote_server">更改服务器地址</string>
     <!-- Dialog title: allows to change the remote editing server -->

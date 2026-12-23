@@ -11,10 +11,10 @@ data class RemoteEditViewState(
     val discoveryState: DiscoveryState = DiscoveryState.Idle,
 ) {
     val canUpload
-        get() = password.isNotEmpty()
+        get() = deviceId.isNotEmpty() && password.isNotEmpty() && serverUrl.isNotEmpty()
 
     val canDownload
-        get() = password.isNotEmpty()
+        get() = deviceId.isNotEmpty() && password.isNotEmpty() && serverUrl.isNotEmpty()
 }
 
 @Stable

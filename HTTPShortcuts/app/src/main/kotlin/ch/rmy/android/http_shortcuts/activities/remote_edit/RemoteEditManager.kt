@@ -3,6 +3,9 @@ package ch.rmy.android.http_shortcuts.activities.remote_edit
 import android.content.Context
 import android.net.Uri
 import ch.rmy.android.framework.utils.FileUtil
+import ch.rmy.android.framework.utils.localization.Localizable
+import ch.rmy.android.framework.utils.localization.StringResLocalizable
+import ch.rmy.android.http_shortcuts.R
 import ch.rmy.android.http_shortcuts.http.HttpHeaders
 import ch.rmy.android.http_shortcuts.import_export.ExportFormat
 import ch.rmy.android.http_shortcuts.import_export.Exporter
@@ -89,14 +92,34 @@ class RemoteEditManager(
             .addHeader(HttpHeaders.AUTHORIZATION, Credentials.basic(deviceId, password))
             .addHeader(HttpHeaders.USER_AGENT, UserAgentProvider.getUserAgent(context))
 
-    private fun processRequest(request: Request): ResponseBody =
-        client.newCall(request)
-            .execute()
-            .let {
-                if (it.isSuccessful) {
-                    it.body
-                } else {
-                    throw IOException()
-                }
+    private fun processRequest(request: Request): ResponseBody {
+        val response = try {
+            client.newCall(request).execute()
+        } catch (e: IOException) {
+            throw RemoteEditException(
+                StringResLocalizable(R.string.error_remote_edit_connection),
+                e,
+            )
+        }
+        if (response.isSuccessful) {
+            return response.body
+        }
+        val code = response.code
+        response.close()
+        throw RemoteEditException(errorMessageForCode(code))
+    }
+
+    private fun errorMessageForCode(code: Int): Localizable =
+        Localizable.create { context ->
+            val resId = when (code) {
+                401 -> R.string.error_remote_edit_unauthorized
+                403 -> R.string.error_remote_edit_forbidden
+                404 -> R.string.error_remote_edit_not_found
+                in 500..599 -> R.string.error_remote_edit_server_error
+                else -> R.string.error_remote_edit_http_error
             }
+            context.getString(resId, code)
+        }
 }
+
+class RemoteEditException(val error: Localizable, cause: Throwable? = null) : Exception(cause)
