@@ -7,11 +7,20 @@ data class RemoteEditViewState(
     val dialogState: RemoteEditDialogState? = null,
     val deviceId: String,
     val password: String,
-    val hostAddress: String,
+    val serverUrl: String,
+    val discoveryState: DiscoveryState = DiscoveryState.Idle,
 ) {
     val canUpload
         get() = password.isNotEmpty()
 
     val canDownload
         get() = password.isNotEmpty()
+}
+
+@Stable
+sealed class DiscoveryState {
+    object Idle : DiscoveryState()
+    object Discovering : DiscoveryState()
+    data class Success(val instanceName: String) : DiscoveryState()
+    object Failed : DiscoveryState()
 }

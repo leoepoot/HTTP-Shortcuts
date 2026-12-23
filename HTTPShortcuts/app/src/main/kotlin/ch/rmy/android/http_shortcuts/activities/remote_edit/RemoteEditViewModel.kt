@@ -50,13 +50,10 @@ constructor(
             userPreferences.remoteEditServerUrl = value
             viewModelScope.launch {
                 updateViewState {
-                    copy(hostAddress = humanReadableEditorAddress)
+                    copy(serverUrl = value)
                 }
             }
         }
-
-    private val humanReadableEditorAddress: String
-        get() = getRemoteBaseUrl().toString().replace("https://", "")
 
     private var deviceId: String
         get() = deviceLocalPreferences.deviceId
@@ -87,11 +84,44 @@ constructor(
     private fun getRemoteBaseUrl() =
         serverUrl.toUri()
 
-    override suspend fun initialize(data: Unit) = RemoteEditViewState(
-        hostAddress = humanReadableEditorAddress,
-        deviceId = deviceId,
-        password = password,
-    )
+    override suspend fun initialize(data: Unit): RemoteEditViewState {
+        startDiscovery()
+        return RemoteEditViewState(
+            deviceId = deviceId,
+            password = password,
+            serverUrl = serverUrl,
+            discoveryState = DiscoveryState.Discovering,
+        )
+    }
+
+    private fun startDiscovery() {
+        viewModelScope.launch {
+            try {
+                val editors = RemoteEditDiscovery.discover()
+                if (editors.isNotEmpty()) {
+                    val selected = editors.first()
+                    userPreferences.remoteEditServerUrl = selected.baseUrl
+                    updateViewState {
+                        copy(
+                            serverUrl = selected.baseUrl,
+                            discoveryState = DiscoveryState.Success(selected.name),
+                        )
+                    }
+                } else {
+                    updateViewState {
+                        copy(discoveryState = DiscoveryState.Failed)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logException(e)
+                updateViewState {
+                    copy(discoveryState = DiscoveryState.Failed)
+                }
+            }
+        }
+    }
 
     fun onChangeRemoteHostButtonClicked() = runAction {
         updateViewState {
@@ -118,6 +148,13 @@ constructor(
 
     fun onDeviceIdChanged(deviceId: String) = runAction {
         this@RemoteEditViewModel.deviceId = deviceId.take(100)
+    }
+
+    fun onServerUrlChanged(value: String) = runAction {
+        userPreferences.remoteEditServerUrl = value
+        updateViewState {
+            copy(serverUrl = value, discoveryState = DiscoveryState.Idle)
+        }
     }
 
     fun onUploadButtonClicked() = runAction {

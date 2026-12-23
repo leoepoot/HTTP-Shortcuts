@@ -1469,6 +1469,16 @@
     <string name="label_remote_edit_device_id_hint">Tap to customize</string>
     <!-- Label: Shown above a textfield for entering a password, used to log in to edit server when editing shortcuts on a computer -->
     <string name="label_remote_edit_password">Password</string>
+    <!-- Label: Shown above a textfield for entering the remote editing server URL -->
+    <string name="label_remote_edit_server_url">Server Address</string>
+    <!-- Status message shown while the app is discovering remote editors on the local network via UDP broadcast -->
+    <string name="remote_edit_discovering">Discovering editors on local network…</string>
+    <!-- Status message shown when a remote editor was discovered on the local network. %s is the instance name -->
+    <string name="remote_edit_discovered">Found: %s</string>
+    <!-- Status message shown when no remote editor was discovered on the local network -->
+    <string name="remote_edit_discovery_failed">No editor found on local network. Enter the address manually.</string>
+    <!-- Short hint describing the remote edit workflow -->
+    <string name="remote_edit_hint">Push to server, edit in your browser, then pull the changes back.</string>
     <!-- Status message shown while shortcuts & variables are being pushed to the remote server, shown on progress dialog -->
     <string name="remote_edit_upload_in_progress">Pushing to Server…</string>
     <!-- Status message shown while changes to shortcuts & variables are being pulled down from the remote server, shown on progress dialog -->

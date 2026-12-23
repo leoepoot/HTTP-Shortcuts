@@ -8,23 +8,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.ParagraphStyle
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextIndent
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
 import ch.rmy.android.http_shortcuts.R
 import ch.rmy.android.http_shortcuts.components.FontSize
@@ -35,6 +29,7 @@ fun RemoteEditContent(
     viewState: RemoteEditViewState,
     onPasswordChanged: (String) -> Unit,
     onDeviceIdChanged: (String) -> Unit,
+    onServerUrlChanged: (String) -> Unit,
     onUploadButtonClicked: () -> Unit,
     onDownloadButtonClicked: () -> Unit,
 ) {
@@ -46,11 +41,13 @@ fun RemoteEditContent(
     ) {
         DeviceId(viewState.deviceId, onDeviceIdChanged)
         Password(viewState.password, onPasswordChanged)
+        ServerUrl(viewState.serverUrl, onServerUrlChanged)
+        DiscoveryStatus(viewState.discoveryState)
+        Hint()
         UploadButton(
             enabled = viewState.canUpload,
             onClick = onUploadButtonClicked,
         )
-        Instructions(viewState.hostAddress)
         DownloadButton(
             enabled = viewState.canDownload,
             onClick = onDownloadButtonClicked,
@@ -61,8 +58,7 @@ fun RemoteEditContent(
 @Composable
 private fun DeviceId(deviceId: String, onValueChange: (String) -> Unit) {
     TextField(
-        modifier = Modifier
-            .fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         label = {
             Text(stringResource(R.string.label_remote_edit_device_id))
         },
@@ -73,8 +69,8 @@ private fun DeviceId(deviceId: String, onValueChange: (String) -> Unit) {
         },
         textStyle = TextStyle(
             fontSize = FontSize.HUGE,
-            textAlign = TextAlign.Center,
             fontFamily = FontFamily.Monospace,
+            textAlign = TextAlign.Start,
         ),
         singleLine = true,
     )
@@ -83,8 +79,7 @@ private fun DeviceId(deviceId: String, onValueChange: (String) -> Unit) {
 @Composable
 private fun Password(password: String, onPasswordChanged: (String) -> Unit) {
     TextField(
-        modifier = Modifier
-            .fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         label = {
             Text(stringResource(R.string.label_remote_edit_password))
         },
@@ -92,12 +87,57 @@ private fun Password(password: String, onPasswordChanged: (String) -> Unit) {
         onValueChange = onPasswordChanged,
         textStyle = TextStyle(
             fontSize = FontSize.HUGE,
-            textAlign = TextAlign.Center,
             fontFamily = FontFamily.Monospace,
+            textAlign = TextAlign.Start,
         ),
         singleLine = true,
         visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+    )
+}
+
+@Composable
+private fun ServerUrl(serverUrl: String, onValueChange: (String) -> Unit) {
+    TextField(
+        modifier = Modifier.fillMaxWidth(),
+        label = {
+            Text(stringResource(R.string.label_remote_edit_server_url))
+        },
+        value = serverUrl,
+        onValueChange = onValueChange,
+        textStyle = TextStyle(
+            fontSize = FontSize.HUGE,
+            fontFamily = FontFamily.Monospace,
+            textAlign = TextAlign.Start,
+        ),
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+    )
+}
+
+@Composable
+private fun DiscoveryStatus(discoveryState: DiscoveryState) {
+    val text: String? = when (discoveryState) {
+        DiscoveryState.Idle -> null
+        DiscoveryState.Discovering -> stringResource(R.string.remote_edit_discovering)
+        is DiscoveryState.Success -> stringResource(R.string.remote_edit_discovered, discoveryState.instanceName)
+        DiscoveryState.Failed -> stringResource(R.string.remote_edit_discovery_failed)
+    }
+    if (text != null) {
+        Text(
+            text = text,
+            fontSize = 12.sp,
+            textAlign = TextAlign.Start,
+        )
+    }
+}
+
+@Composable
+private fun Hint() {
+    Text(
+        text = stringResource(R.string.remote_edit_hint),
+        fontSize = 12.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
@@ -118,42 +158,6 @@ private fun ActionButton(enabled: Boolean, text: String, onClick: () -> Unit) {
         enabled = enabled,
     ) {
         Text(text)
-    }
-}
-
-@Composable
-private fun Instructions(hostAddress: String) {
-    val intro = stringResource(R.string.instructions_remote_edit)
-    val line1 = stringResource(R.string.instructions_remote_edit_step_1)
-    val line2 = stringResource(R.string.instructions_remote_edit_step_2)
-    val line3 = buildAnnotatedString {
-        val string = stringResource(R.string.instructions_remote_edit_step_3, hostAddress)
-        append(string)
-        addStyle(SpanStyle(fontWeight = FontWeight.Bold), string.indexOf(hostAddress), string.indexOf(hostAddress) + hostAddress.length)
-    }
-    val line4 = stringResource(R.string.instructions_remote_edit_step_4)
-
-    Text(
-        buildAnnotatedString {
-            append(intro)
-            append("\n")
-            appendOrderedList(line1, line2, line3, line4)
-        },
-    )
-}
-
-private fun AnnotatedString.Builder.appendOrderedList(vararg items: CharSequence) {
-    val paragraphStyle = ParagraphStyle(
-        textIndent = TextIndent(restLine = 24.sp),
-    )
-    items.forEachIndexed { index, item ->
-        withStyle(style = paragraphStyle) {
-            append("${index + 1}.\t\t")
-            when (item) {
-                is String -> append(item)
-                is AnnotatedString -> append(item)
-            }
-        }
     }
 }
 
